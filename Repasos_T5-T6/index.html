@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen T5 - POO JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <header>
+        <h1>📚 Resumen T5 - Programación Orientada a Objetos en JavaScript</h1>
+        <p>Guía de estudio para examen</p>
+    </header>
+
+    <nav id="main-nav">
+        <ul>
+            <li><a href="#introduccion" data-section="introduccion">5.1. Introducción</a></li>
+            <li><a href="#que-es-poo" data-section="que-es-poo">5.1.1. ¿Qué es la POO?</a></li>
+            <li><a href="#caracteristicas" data-section="caracteristicas">5.1.2. Características</a></li>
+            <li><a href="#poo-javascript" data-section="poo-javascript">5.1.3. POO en JavaScript</a></li>
+            <li><a href="#expresiones-regulares" data-section="expresiones-regulares">Expresiones Regulares</a></li>
+            <li><a href="#test" data-section="test">🧪 Test Interactivo</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Sección 5.1. Introducción -->
+        <section id="introduccion" class="content-section">
+            <h2>5.1. Introducción a la Programación Orientada a Objetos</h2>
+            
+            <div class="content-block">
+                <p>En última instancia, el desarrollo de aplicaciones web y, en general, toda la ingeniería del software lo que pretenden es resolver un problema del mundo real de una forma más o menos automática. Es decir, resolver una necesidad.</p>
+                
+                <p>El problema que surge es que, con frecuencia, la solución alcanzada se ajusta más al sistema donde se va a explotar la aplicación que a la propia naturaleza del problema a resolver.</p>
+                
+                <p><mark>El mundo está plagado de objetos.</mark> Hay que pararse y observar durante un segundo para darse cuenta de que todo lo que se ve son objetos: un armario, un cuadro, un vehículo, una lámpara e, incluso, las personas. Todos pueden ser considerados objetos porque comparten dos elementos en común:</p>
+                
+                <ul>
+                    <li><mark>Tienen una serie de propiedades</mark> (rasgos, colores, marcas, medidas...)</li>
+                    <li><mark>Tienen un conjunto de comportamientos</mark> (encender, caminar, frenar, abrir...)</li>
+                </ul>
+                
+                <p>Quizás, si se cambia el enfoque y se desarrollan los programas centrando la solución en los objetos y en las relaciones que se establecen entre ellos, se consigan resultados más intuitivos, legibles y con menor coste de mantenimiento.</p>
+                
+                <p><mark>La programación orientada a objetos (POO) es un modelo de programación cuya pretensión es acercar todo lo posible el mundo real a un sistema informático.</mark></p>
+            </div>
+        </section>
+
+        <!-- Sección 5.1.1. ¿Qué es la POO? -->
+        <section id="que-es-poo" class="content-section">
+            <h2>5.1.1. ¿Qué es la POO?</h2>
+            
+            <div class="content-block">
+                <p>La POO es uno de los paradigmas de programación más usados de los últimos 20 años, ya que aporta un nuevo enfoque para la resolución de problemas complejos que se plantean en la programación estructurada. Intenta cambiar el punto de vista procedimental (los pasos a seguir para resolver el problema) por un punto de vista centrado en la propia naturaleza del problema y los elementos que intervienen (formato de los datos y sus interacciones).</p>
+                
+                <p><mark>La idea central consiste en unificar en un mismo elemento, llamado objeto, tanto los datos como las funciones que lo manipulan,</mark> de manera que se alcanza un mayor grado de modularidad. Así, puede tomarse cada entidad de un problema y representarla como un objeto, definiendo sus propiedades (atributos) y sus métodos (acciones o funciones).</p>
+                
+                <h3>Ejemplo práctico:</h3>
+                <p>Al desarrollar una aplicación para gestionar los procesos internos de una ITV (inspección técnica de vehículos), hay que definir un objeto llamado «vehículo», que podrá ser de distintos tipos (coche, moto, furgoneta, camión...), pero que compartirán una serie de propiedades y métodos.</p>
+                
+                <div class="code-example">
+                    <h4>Ejemplo de objeto Vehículo:</h4>
+                    <pre><code class="language-javascript">// Objeto Vehículo con propiedades y métodos
+const vehiculo = {
+    // Propiedades (atributos)
+    marca: "Toyota",
+    color: "Rojo",
+    dimensiones: { largo: 4.5, ancho: 1.8, alto: 1.5 },
+    cilindrada: 2000,
+    numeroBastidor: "ABC123456",
+    numeroRuedas: 4,
+    
+    // Métodos (comportamientos)
+    arrancar: function() {
+        console.log("El vehículo ha arrancado");
+    },
+    
+    acelerar: function(velocidad) {
+        console.log(`Acelerando a ${velocidad} km/h`);
+    },
+    
+    frenar: function() {
+        console.log("Frenando...");
+    },
+    
+    girar: function(direccion) {
+        console.log(`Girando hacia la ${direccion}`);
+    }
+};
+
+// Uso del objeto
+vehiculo.arrancar();
+vehiculo.acelerar(60);
+vehiculo.girar("izquierda");
+vehiculo.frenar();</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5.1.2. Características -->
+        <section id="caracteristicas" class="content-section">
+            <h2>5.1.2. Características de la POO</h2>
+            
+            <div class="content-block">
+                <p>Las características que debe tener un modelo para considerarse orientado a objetos son las siguientes:</p>
+                
+                <article class="feature">
+                    <h3>1. Abstracción</h3>
+                    <p><mark>La abstracción permite reducir la complejidad del código</mark> puesto que se aíslan los componentes esenciales de aquellos que no lo son. Se trata de reunir en un único objeto todas aquellas propiedades y comportamientos comunes que forman parte de una generalidad de objetos.</p>
+                    <p>En definitiva, se trata de una característica que permite utilizar objetos sin conocer los detalles de su implementación, lo que facilita una mayor reutilización del código, y reduce considerablemente tanto los costes de desarrollo como de mantenimiento.</p>
+                    
+                    <div class="code-example">
+                        <h4>Ejemplo de Abstracción:</h4>
+                        <pre><code class="language-javascript">// Abstracción: definimos solo lo esencial
+class Animal {
+    constructor(nombre, especie) {
+        this.nombre = nombre;
+        this.especie = especie;
+    }
+    
+    hacerSonido() {
+        // Implementación abstracta
+        console.log("El animal hace un sonido");
+    }
+    
+    moverse() {
+        console.log("El animal se mueve");
+    }
+}
+
+// Uso sin conocer detalles internos
+const perro = new Animal("Max", "Canino");
+perro.hacerSonido();
+perro.moverse();</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>2. Encapsulamiento</h3>
+                    <p><mark>Es un mecanismo de protección que permite ocultar algunas propiedades y métodos de los objetos,</mark> de manera que solo se puedan cambiar por medio de las operaciones definidas para ese objeto.</p>
+                    
+                    <div class="code-example">
+                        <h4>Ejemplo de Encapsulamiento:</h4>
+                        <pre><code class="language-javascript">// Encapsulamiento: propiedades privadas y métodos públicos
+class CuentaBancaria {
+    constructor(saldoInicial) {
+        // Propiedad privada (convención con _)
+        this._saldo = saldoInicial;
+    }
+    
+    // Método público para obtener saldo
+    obtenerSaldo() {
+        return this._saldo;
+    }
+    
+    // Método público para depositar (controlado)
+    depositar(cantidad) {
+        if (cantidad > 0) {
+            this._saldo += cantidad;
+            console.log(`Depositado: ${cantidad}. Saldo actual: ${this._saldo}`);
+        } else {
+            console.log("La cantidad debe ser positiva");
+        }
+    }
+    
+    // Método público para retirar (controlado)
+    retirar(cantidad) {
+        if (cantidad > 0 && cantidad <= this._saldo) {
+            this._saldo -= cantidad;
+            console.log(`Retirado: ${cantidad}. Saldo actual: ${this._saldo}`);
+        } else {
+            console.log("Cantidad inválida o saldo insuficiente");
+        }
+    }
+}
+
+// Uso del objeto encapsulado
+const cuenta = new CuentaBancaria(1000);
+cuenta.depositar(500);
+cuenta.retirar(200);
+console.log("Saldo final:", cuenta.obtenerSaldo());</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>3. Herencia</h3>
+                    <p><mark>Es el mecanismo por el que una clase permite heredar las características (propiedades y métodos) de otra clase.</mark> Esto facilita que se puedan definir nuevas clases basadas en otras ya existentes, generando así una jerarquía de clases dentro de la aplicación.</p>
+                    <p>Si una clase hereda de otra obtiene sus propiedades y métodos pudiendo añadir otros nuevos específicos de esa nueva clase.</p>
+                    
+                    <div class="code-example">
+                        <h4>Ejemplo de Herencia:</h4>
+                        <pre><code class="language-javascript">// Clase padre (superclase)
+class Vehiculo {
+    constructor(marca, color, numeroRuedas) {
+        this.marca = marca;
+        this.color = color;
+        this.numeroRuedas = numeroRuedas;
+    }
+    
+    arrancar() {
+        console.log("El vehículo ha arrancado");
+    }
+    
+    acelerar(velocidad) {
+        console.log(`Acelerando a ${velocidad} km/h`);
+    }
+    
+    frenar() {
+        console.log("Frenando...");
+    }
+}
+
+// Clase hija (subclase) - Coche hereda de Vehiculo
+class Coche extends Vehiculo {
+    constructor(marca, color, numeroPuertas) {
+        super(marca, color, 4); // Llama al constructor de Vehiculo
+        this.numeroPuertas = numeroPuertas;
+    }
+    
+    // Método específico de Coche
+    abrirMaletero() {
+        console.log("Maletero abierto");
+    }
+}
+
+// Clase hija (subclase) - Moto hereda de Vehiculo
+class Moto extends Vehiculo {
+    constructor(marca, color, cilindrada) {
+        super(marca, color, 2); // Llama al constructor de Vehiculo
+        this.cilindrada = cilindrada;
+    }
+    
+    // Método específico de Moto
+    hacerCaballito() {
+        console.log("¡Haciendo caballito!");
+    }
+}
+
+// Uso de la herencia
+const coche = new Coche("Toyota", "Rojo", 5);
+coche.arrancar(); // Método heredado
+coche.acelerar(80); // Método heredado
+coche.abrirMaletero(); // Método propio
+
+const moto = new Moto("Yamaha", "Azul", 600);
+moto.arrancar(); // Método heredado
+moto.hacerCaballito(); // Método propio</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>4. Polimorfismo</h3>
+                    <p><mark>El polimorfismo es una característica que permite que distintos tipos de objetos tengan métodos con el mismo nombre,</mark> de manera que puedan realizar una misma acción de forma diferente.</p>
+                    <p>Por ejemplo, modelando una academia de formación se pueden tener una clase madre llamada Miembro (con un método llamado Cobrar) y dos clases derivadas llamadas Profesor y Alumno. De esta forma, tanto Profesor como Alumno podrían ejecutar el método Cobrar y obtener resultados diferentes.</p>
+                    
+                    <div class="code-example">
+                        <h4>Ejemplo de Polimorfismo:</h4>
+                        <pre><code class="language-javascript">// Clase padre
+class Miembro {
+    constructor(nombre) {
+        this.nombre = nombre;
+    }
+    
+    cobrar() {
+        console.log("Cobrando...");
+    }
+}
+
+// Clase hija 1 - implementa cobrar() de forma diferente
+class Profesor extends Miembro {
+    constructor(nombre, salario) {
+        super(nombre);
+        this.salario = salario;
+    }
+    
+    // Polimorfismo: mismo método, diferente implementación
+    cobrar() {
+        console.log(`${this.nombre} cobra su salario de ${this.salario}€`);
+    }
+}
+
+// Clase hija 2 - implementa cobrar() de forma diferente
+class Alumno extends Miembro {
+    constructor(nombre, beca) {
+        super(nombre);
+        this.beca = beca;
+    }
+    
+    // Polimorfismo: mismo método, diferente implementación
+    cobrar() {
+        console.log(`${this.nombre} recibe su beca de ${this.beca}€`);
+    }
+}
+
+// Uso del polimorfismo
+const profesor = new Profesor("Juan", 3000);
+const alumno = new Alumno("María", 500);
+
+profesor.cobrar(); // "Juan cobra su salario de 3000€"
+alumno.cobrar();   // "María recibe su beca de 500€"
+
+// Array de miembros diferentes
+const miembros = [profesor, alumno];
+miembros.forEach(miembro => miembro.cobrar()); // Cada uno ejecuta su versión</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección 5.1.3. POO en JavaScript -->
+        <section id="poo-javascript" class="content-section">
+            <h2>5.1.3. La POO en JavaScript</h2>
+            
+            <div class="content-block">
+                <p>Tal y como se concibe de manera formal la POO, es necesario que el modelo de programación esté basado en clases. Pero <mark>JavaScript no es un lenguaje basado en clases, sino basado en prototipos.</mark></p>
+                
+                <p>Según la documentación de Mozilla: «JavaScript es un lenguaje basado en prototipos, toma el concepto de objeto prototípico, un objeto que se utiliza como una plantilla a partir de la cual se obtiene el conjunto inicial de propiedades de un nuevo objeto».</p>
+                
+                <p>Toda aplicación JavaScript usa objetos y basa su lógica en las interacciones entre ellos. También es posible crear objetos sin utilizar clases. En su caso, utiliza prototipos que, igualmente, permiten heredar propiedades y métodos, y añadir otros específicos.</p>
+                
+                <h3>Creación de objetos en JavaScript:</h3>
+                
+                <div class="code-example">
+                    <h4>1. Objetos literales:</h4>
+                    <pre><code class="language-javascript">// Creación de objeto literal
+const persona = {
+    nombre: "Ana",
+    edad: 25,
+    saludar: function() {
+        console.log(`Hola, soy ${this.nombre}`);
+    }
+};
+
+persona.saludar();</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>2. Constructor function:</h4>
+                    <pre><code class="language-javascript">// Constructor function
+function Persona(nombre, edad) {
+    this.nombre = nombre;
+    this.edad = edad;
+    this.saludar = function() {
+        console.log(`Hola, soy ${this.nombre}`);
+    };
+}
+
+const persona1 = new Persona("Carlos", 30);
+persona1.saludar();</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>3. Clases (ES6):</h4>
+                    <pre><code class="language-javascript">// Clases ES6 (sintaxis moderna)
+class Persona {
+    constructor(nombre, edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+    
+    saludar() {
+        console.log(`Hola, soy ${this.nombre}`);
+    }
+}
+
+const persona2 = new Persona("Laura", 28);
+persona2.saludar();</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>4. Prototipos:</h4>
+                    <pre><code class="language-javascript">// Herencia mediante prototipos
+function Animal(nombre) {
+    this.nombre = nombre;
+}
+
+Animal.prototype.hacerSonido = function() {
+    console.log("El animal hace un sonido");
+};
+
+function Perro(nombre, raza) {
+    Animal.call(this, nombre); // Llamada al constructor padre
+    this.raza = raza;
+}
+
+// Herencia del prototipo
+Perro.prototype = Object.create(Animal.prototype);
+Perro.prototype.constructor = Perro;
+
+Perro.prototype.ladrar = function() {
+    console.log("¡Guau guau!");
+};
+
+const perro = new Perro("Max", "Labrador");
+perro.hacerSonido(); // Método heredado
+perro.ladrar(); // Método propio</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Expresiones Regulares -->
+        <section id="expresiones-regulares" class="content-section">
+            <h2>Expresiones Regulares en JavaScript</h2>
+            
+            <div class="content-block">
+                <p>Las expresiones regulares son patrones utilizados para hacer coincidir combinaciones de caracteres en cadenas. En JavaScript, las expresiones regulares también son objetos.</p>
+                
+                <h3>Creación de expresiones regulares:</h3>
+                <div class="code-example">
+                    <pre><code class="language-javascript">// Método 1: Literal
+let regex1 = /patron/;
+
+// Método 2: Constructor
+let regex2 = new RegExp('patron');
+
+// Con flags
+let regex3 = /patron/gi; // g: global, i: case-insensitive</code></pre>
+                </div>
+
+                <article class="feature">
+                    <h3>Modificadores importantes:</h3>
+                    
+                    <div class="modifier-list">
+                        <div class="modifier-item">
+                            <h4>Modificador <code>i</code></h4>
+                            <p>Ignora mayúsculas y minúsculas</p>
+                            <pre><code class="language-javascript">let er = /a/;
+console.log(er.test("pizza")); // true
+console.log(er.test("TACO"));  // false
+
+let er2 = /a/i;
+console.log(er2.test("pizza")); // true
+console.log(er2.test("TACO"));  // true</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>^</code></h4>
+                            <p>Fuerza que la cadena empiece por el carácter</p>
+                            <pre><code class="language-javascript">let er = /^a/;
+console.log(er.test("pizza"));   // false
+console.log(er.test("TACO"));    // false
+console.log(er.test("armario")); // true</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>$</code></h4>
+                            <p>Fuerza que la cadena termine por el carácter</p>
+                            <pre><code class="language-javascript">let er = /pon$/;
+console.log(er.test("ponderado")); // false
+console.log(er.test("posicion"));  // false
+console.log(er.test("tapon"));     // true</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>.</code></h4>
+                            <p>Representa un carácter cualquiera</p>
+                            <pre><code class="language-javascript">let er = /ar.on/;
+console.log(er.test("arcon"));  // true
+console.log(er.test("arpon"));  // true
+console.log(er.test("Aaron"));  // false</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>[]</code></h4>
+                            <p>Caracteres opcionales</p>
+                            <pre><code class="language-javascript">let er = /[aeiou]/;
+console.log(er.test("SOS"));    // false
+console.log(er.test("col"));    // true
+console.log(er.test("Pfffl"));  // false</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>[^expresión]</code></h4>
+                            <p>Carácter no permitido</p>
+                            <pre><code class="language-javascript">let er = /[^0-9]/;
+console.log(er.test("cabo"));     // true
+console.log(er.test("526"));      // false
+console.log(er.test("bueno"));    // true
+console.log(er.test("p4ssw0rd")); // true</code></pre>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Modificadores de cardinalidad:</h3>
+                    <table class="regex-table">
+                        <thead>
+                            <tr>
+                                <th>Modificador</th>
+                                <th>Utilidad</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>exp?</code></td>
+                                <td>Ninguna o una vez</td>
+                                <td><code>/a?sa?/</code> coincide con "as" en "pecas"</td>
+                            </tr>
+                            <tr>
+                                <td><code>exp*</code></td>
+                                <td>Cero o más veces</td>
+                                <td><code>/ho*/</code> coincide con "muchoooo"</td>
+                            </tr>
+                            <tr>
+                                <td><code>exp+</code></td>
+                                <td>Una o más veces</td>
+                                <td><code>/r+/</code> coincide con "r" en "Brody"</td>
+                            </tr>
+                            <tr>
+                                <td><code>exp{n}</code></td>
+                                <td>Exactamente n veces</td>
+                                <td><code>/r{2}/</code> coincide con "rr" en "carro"</td>
+                            </tr>
+                            <tr>
+                                <td><code>exp{n,}</code></td>
+                                <td>Al menos n veces</td>
+                                <td><code>/a{2,}/</code> coincide con "aa" en "maamaa"</td>
+                            </tr>
+                            <tr>
+                                <td><code>exp{n,m}</code></td>
+                                <td>Entre n y m veces</td>
+                                <td><code>/e{1,3}/</code> coincide con "e" en "mesa"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+
+                <article class="feature">
+                    <h3>Modificadores abreviados:</h3>
+                    <table class="regex-table">
+                        <thead>
+                            <tr>
+                                <th>Símbolo</th>
+                                <th>Utilidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>\d</code></td><td>Cualquier dígito numérico</td></tr>
+                            <tr><td><code>\D</code></td><td>Cualquier carácter salvo dígitos</td></tr>
+                            <tr><td><code>\s</code></td><td>Espacio en blanco</td></tr>
+                            <tr><td><code>\S</code></td><td>Cualquier carácter salvo espacio</td></tr>
+                            <tr><td><code>\w</code></td><td>Cualquier carácter alfanumérico: [a-zA-Z0-9]</td></tr>
+                            <tr><td><code>\W</code></td><td>Cualquier carácter no alfanumérico</td></tr>
+                            <tr><td><code>\n</code></td><td>Carácter de nueva línea</td></tr>
+                            <tr><td><code>\t</code></td><td>Carácter tabulador</td></tr>
+                        </tbody>
+                    </table>
+                </article>
+
+                <article class="feature">
+                    <h3>Métodos importantes:</h3>
+                    
+                    <div class="code-example">
+                        <h4>Método <code>test()</code>:</h4>
+                        <pre><code class="language-javascript">let er = /sendero/;
+console.log(er.test("El sendero es largo")); // true
+console.log(er.test("camino"));              // false</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Método <code>exec()</code>:</h4>
+                        <pre><code class="language-javascript">let exreg = /sendero\s(arenoso).+?noche/ig;
+let res = exreg.exec('El sendero arenoso de noche puede ser peligroso');
+/*
+Busca "sendero arenoso" seguido de "noche", ignorando los caracteres 
+que encuentre en medio y, además, ignora mayúsculas y minúsculas.
+*/
+console.log(res[0]);  // Texto encontrado completo
+console.log(res[1]);  // Primera subcadena capturada (arenoso)
+console.log(res.index); // Posición donde se encontró</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Ejemplo práctico - Validar teléfono móvil español:</h4>
+                        <pre><code class="language-javascript">// Teléfono móvil español: 9 dígitos que empiezan por 6, 7 u 8
+let er = /(6|7|8)([0-9]{8})/;
+console.log(er.test("615833678")); // true
+console.log(er.test("715833678")); // true
+console.log(er.test("815833678")); // true
+console.log(er.test("515833678")); // false
+console.log(er.test("915833678")); // false
+console.log(er.test("61583678"));  // false (solo 8 dígitos)</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección Test Interactivo -->
+        <section id="test" class="content-section">
+            <h2>🧪 Test Interactivo - POO en JavaScript</h2>
+            
+            <div class="test-container">
+                <div class="test-controls">
+                    <button id="start-test" class="btn btn-primary">Iniciar Test</button>
+                    <button id="reset-test" class="btn btn-secondary" style="display: none;">Reiniciar</button>
+                    <div class="test-progress">
+                        <span id="question-counter">Pregunta 0 de 50</span>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="test-content" class="test-content" style="display: none;">
+                    <div class="question-container">
+                        <h3 id="question-text"></h3>
+                        <div id="answers-container"></div>
+                        <button id="submit-answer" class="btn btn-submit" disabled>Confirmar Respuesta</button>
+                        <div id="feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div id="test-results" class="test-results" style="display: none;">
+                    <h3>Resultados del Test</h3>
+                    <div class="score-display">
+                        <p>Puntuación: <span id="final-score">0</span> / 50</p>
+                        <p>Porcentaje: <span id="percentage">0</span>%</p>
+                    </div>
+                    <button id="review-answers" class="btn btn-primary">Revisar Respuestas</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Resumen creado para estudio - T5. POO JavaScript</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
