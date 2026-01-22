@@ -1,45 +1,121 @@
-// Navegación suave
+// Navegación suave mejorada
 document.addEventListener('DOMContentLoaded', function() {
     // Configurar navegación
     const navLinks = document.querySelectorAll('nav a');
     const sections = document.querySelectorAll('.content-section');
-    
-    // Navegación suave al hacer clic
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('data-section');
-            const targetSection = document.getElementById(targetId);
-            
-            if (targetSection) {
-                // Actualizar clase activa
-                navLinks.forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
-                
-                // Scroll suave
-                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    });
-    
-    // Actualizar navegación activa al hacer scroll
-    window.addEventListener('scroll', function() {
+    const mainNav = document.getElementById('main-nav');
+    let isScrolling = false;
+
+    // Función para actualizar navegación activa
+    function updateActiveNav() {
         let current = '';
+        const scrollPosition = window.pageYOffset + 100;
+
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
-            if (pageYOffset >= sectionTop - 200) {
+
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                 current = section.getAttribute('id');
             }
         });
-        
+
         navLinks.forEach(link => {
             link.classList.remove('active');
             if (link.getAttribute('data-section') === current) {
                 link.classList.add('active');
             }
         });
+    }
+
+    // Navegación suave al hacer clic
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('data-section');
+            const targetSection = document.getElementById(targetId);
+
+            if (targetSection) {
+                isScrolling = true;
+
+                // Actualizar clase activa inmediatamente
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // Scroll suave con mejor posicionamiento
+                const headerOffset = 80;
+                const elementPosition = targetSection.offsetTop;
+                const offsetPosition = elementPosition - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                // Reset scrolling flag after animation
+                setTimeout(() => {
+                    isScrolling = false;
+                }, 1000);
+            }
+        });
     });
+
+    // Actualizar navegación activa al hacer scroll
+    window.addEventListener('scroll', function() {
+        if (!isScrolling) {
+            updateActiveNav();
+        }
+    });
+
+    // Navegación por teclado
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            e.preventDefault();
+
+            const activeLink = document.querySelector('nav a.active');
+            const allLinks = Array.from(navLinks);
+            const currentIndex = allLinks.indexOf(activeLink);
+
+            let nextIndex;
+            if (e.key === 'ArrowDown') {
+                nextIndex = currentIndex < allLinks.length - 1 ? currentIndex + 1 : 0;
+            } else {
+                nextIndex = currentIndex > 0 ? currentIndex - 1 : allLinks.length - 1;
+            }
+
+            allLinks[nextIndex].click();
+        }
+    });
+
+    // Toggle navegación móvil
+    const navToggle = document.createElement('button');
+    navToggle.id = 'nav-toggle';
+    navToggle.innerHTML = '☰';
+    navToggle.style.cssText = `
+        display: none;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1001;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+    `;
+
+    navToggle.addEventListener('click', function() {
+        mainNav.classList.toggle('nav-open');
+    });
+
+    document.body.appendChild(navToggle);
+
+    // Inicializar navegación
+    updateActiveNav();
 });
 
 // Sistema de Test Interactivo
@@ -783,3 +859,381 @@ reviewAnswersBtn.addEventListener('click', function() {
     
     testResults.appendChild(reviewContainer);
 });
+
+// Elementos interactivos adicionales
+document.addEventListener('DOMContentLoaded', function() {
+    // Agregar botones de copiar a todos los bloques de código
+    const codeBlocks = document.querySelectorAll('pre code');
+    codeBlocks.forEach((block, index) => {
+        const pre = block.parentElement;
+        const button = document.createElement('button');
+        button.className = 'copy-button';
+        button.innerHTML = '📋 Copiar';
+        button.title = 'Copiar código al portapapeles';
+
+        button.addEventListener('click', async function() {
+            try {
+                await navigator.clipboard.writeText(block.textContent);
+                const originalText = this.innerHTML;
+                this.innerHTML = '✅ Copiado!';
+                this.style.background = 'var(--success-color)';
+
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '';
+                }, 2000);
+            } catch (err) {
+                console.error('Error al copiar:', err);
+                this.innerHTML = '❌ Error';
+                this.style.background = 'var(--error-color)';
+                setTimeout(() => {
+                    this.innerHTML = '📋 Copiar';
+                    this.style.background = '';
+                }, 2000);
+            }
+        });
+
+        pre.style.position = 'relative';
+        pre.appendChild(button);
+    });
+
+    // Agregar efectos hover a las features
+    const features = document.querySelectorAll('.feature');
+    features.forEach(feature => {
+        feature.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(8px) scale(1.01)';
+        });
+
+        feature.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0) scale(1)';
+        });
+    });
+
+    // Efectos de scroll para elementos
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Aplicar observer a elementos que queremos animar en scroll
+    document.querySelectorAll('.feature, .code-example').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Tooltip simple solo para títulos
+    const tooltipElements = document.querySelectorAll('[title]');
+    tooltipElements.forEach(element => {
+        element.addEventListener('mouseenter', function(e) {
+            // Crear tooltip simple
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = this.getAttribute('title');
+            document.body.appendChild(tooltip);
+
+            // Posicionar tooltip
+            const rect = this.getBoundingClientRect();
+            tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+            tooltip.style.top = rect.top - tooltip.offsetHeight - 10 + 'px';
+
+            // Remover atributo title temporalmente
+            this.setAttribute('data-original-title', this.getAttribute('title'));
+            this.removeAttribute('title');
+        });
+
+        element.addEventListener('mouseleave', function() {
+            const tooltip = document.querySelector('.tooltip');
+            if (tooltip) {
+                tooltip.remove();
+            }
+
+            // Restaurar title
+            if (this.getAttribute('data-original-title')) {
+                this.setAttribute('title', this.getAttribute('data-original-title'));
+                this.removeAttribute('data-original-title');
+            }
+        });
+    });
+
+    // Efecto de typing para el header
+    const headerTitle = document.querySelector('header h1');
+    if (headerTitle) {
+        const originalText = headerTitle.textContent;
+        headerTitle.textContent = '';
+        headerTitle.style.borderRight = '2px solid var(--accent-color)';
+
+        let i = 0;
+        const typeWriter = () => {
+            if (i < originalText.length) {
+                headerTitle.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            } else {
+                headerTitle.style.borderRight = 'none';
+            }
+        };
+
+        // Iniciar typing effect después de un delay
+        setTimeout(typeWriter, 500);
+    }
+
+    // Toggle para mostrar/ocultar secciones (útil para navegación rápida)
+    const sectionHeaders = document.querySelectorAll('.content-section h2');
+    sectionHeaders.forEach(header => {
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'section-toggle';
+        toggleBtn.innerHTML = '🔽';
+        toggleBtn.title = 'Mostrar/ocultar sección';
+        toggleBtn.style.cssText = `
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: auto;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: none;
+        `;
+
+        toggleBtn.addEventListener('mouseenter', function() {
+            this.style.background = 'var(--bg-hover)';
+            this.style.color = 'var(--text-primary)';
+        });
+
+        toggleBtn.addEventListener('mouseleave', function() {
+            this.style.background = 'none';
+            this.style.color = 'var(--text-muted)';
+        });
+
+        toggleBtn.addEventListener('click', function() {
+            const section = this.closest('.content-section');
+            const content = section.querySelector('.content-block');
+            const isHidden = content.style.display === 'none';
+
+            if (isHidden) {
+                content.style.display = 'block';
+                this.innerHTML = '🔽';
+                section.style.opacity = '1';
+            } else {
+                content.style.display = 'none';
+                this.innerHTML = '▶️';
+                section.style.opacity = '0.7';
+            }
+        });
+
+        header.style.display = 'flex';
+        header.style.alignItems = 'center';
+        header.style.cursor = 'pointer';
+        header.appendChild(toggleBtn);
+
+        // Mostrar botón toggle en hover
+        header.addEventListener('mouseenter', function() {
+            toggleBtn.style.display = 'block';
+        });
+
+        header.addEventListener('mouseleave', function() {
+            setTimeout(() => {
+                if (!toggleBtn.matches(':hover')) {
+                    toggleBtn.style.display = 'none';
+                }
+            }, 100);
+        });
+
+        // Click en header también toggle
+        header.addEventListener('click', function(e) {
+            if (e.target !== toggleBtn) {
+                toggleBtn.click();
+            }
+        });
+    });
+
+    // Efecto de partículas sutiles en el fondo
+    const createParticles = () => {
+        const particlesContainer = document.createElement('div');
+        particlesContainer.id = 'particles';
+        particlesContainer.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        `;
+
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: absolute;
+                width: 2px;
+                height: 2px;
+                background: ${Math.random() > 0.5 ? 'var(--primary-color)' : 'var(--secondary-color)'};
+                border-radius: 50%;
+                opacity: ${Math.random() * 0.5 + 0.1};
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                animation: float ${Math.random() * 10 + 10}s linear infinite;
+            `;
+            particlesContainer.appendChild(particle);
+        }
+
+        document.body.appendChild(particlesContainer);
+    };
+
+    createParticles();
+
+    // Tema oscuro/claro toggle (opcional)
+    const themeToggle = document.createElement('button');
+    themeToggle.id = 'theme-toggle';
+    themeToggle.innerHTML = '🌙';
+    themeToggle.title = 'Cambiar tema';
+    themeToggle.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--bg-card);
+        border: 2px solid var(--border-medium);
+        color: var(--text-primary);
+        cursor: pointer;
+        font-size: 1.2rem;
+        z-index: 1001;
+        box-shadow: var(--shadow-lg);
+        transition: all var(--transition-normal);
+    `;
+
+    themeToggle.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.1)';
+        this.style.boxShadow = 'var(--shadow-xl)';
+    });
+
+    themeToggle.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+        this.style.boxShadow = 'var(--shadow-lg)';
+    });
+
+    themeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('light-theme');
+
+        if (document.body.classList.contains('light-theme')) {
+            this.innerHTML = '☀️';
+            // Aquí irían las variables de tema claro
+        } else {
+            this.innerHTML = '🌙';
+        }
+    });
+
+    document.body.appendChild(themeToggle);
+});
+
+// Agregar estilos para los elementos interactivos
+const style = document.createElement('style');
+style.textContent = `
+    .copy-button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--bg-surface);
+        color: var(--text-muted);
+        border: 1px solid var(--border-medium);
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    pre:hover .copy-button {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .copy-button:hover {
+        background: var(--bg-hover);
+        color: var(--text-primary);
+        border-color: var(--border-light);
+    }
+
+    .tooltip {
+        position: absolute;
+        background: var(--bg-card);
+        color: var(--text-primary);
+        padding: 0.5rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-medium);
+        z-index: 1000;
+        pointer-events: none;
+        max-width: 200px;
+        word-wrap: break-word;
+    }
+
+    .section-toggle {
+        transition: all 0.3s ease !important;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-10px) rotate(120deg); }
+        66% { transform: translateY(5px) rotate(240deg); }
+        100% { transform: translateY(0px) rotate(360deg); }
+    }
+
+    /* Tema claro (opcional) */
+    .light-theme {
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8fafc;
+        --bg-surface: #e2e8f0;
+        --bg-card: #ffffff;
+        --bg-hover: #f1f5f9;
+        --text-primary: #1e293b;
+        --text-secondary: #334155;
+        --text-muted: #64748b;
+        --border-light: #cbd5e1;
+        --border-medium: #94a3b8;
+        --border-dark: #64748b;
+    }
+
+    .light-theme nav {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+    }
+
+    .light-theme .content-section {
+        background: var(--bg-card);
+        border-color: var(--border-light);
+    }
+
+    .light-theme .feature {
+        background: rgba(59, 130, 246, 0.05);
+    }
+
+    .light-theme .code-example {
+        background: #f8fafc;
+        border-color: var(--border-medium);
+    }
+
+    .light-theme .tooltip {
+        background: var(--bg-card);
+        border-color: var(--border-medium);
+    }
+`;
+document.head.appendChild(style);

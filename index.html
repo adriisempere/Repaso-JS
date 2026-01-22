@@ -15,11 +15,16 @@
 
     <nav id="main-nav">
         <ul>
-            <li><a href="#introduccion" data-section="introduccion">5.1. Introducción</a></li>
-            <li><a href="#que-es-poo" data-section="que-es-poo">5.1.1. ¿Qué es la POO?</a></li>
-            <li><a href="#caracteristicas" data-section="caracteristicas">5.1.2. Características</a></li>
-            <li><a href="#poo-javascript" data-section="poo-javascript">5.1.3. POO en JavaScript</a></li>
-            <li><a href="#expresiones-regulares" data-section="expresiones-regulares">Expresiones Regulares</a></li>
+            <li><a href="#introduccion" data-section="introduccion">🏠 Introducción</a></li>
+            <li><a href="#que-es-poo" data-section="que-es-poo">🎯 ¿Qué es la POO?</a></li>
+            <li><a href="#caracteristicas" data-section="caracteristicas">⚡ Características POO</a></li>
+            <li><a href="#poo-javascript" data-section="poo-javascript">🟨 POO en JavaScript</a></li>
+            <li><a href="#patrones-diseno" data-section="patrones-diseno">🏗️ Patrones de Diseño</a></li>
+            <li><a href="#programacion-asincrona" data-section="programacion-asincrona">🔄 Programación Asíncrona</a></li>
+            <li><a href="#manejo-errores" data-section="manejo-errores">🚨 Manejo de Errores</a></li>
+            <li><a href="#conceptos-avanzados" data-section="conceptos-avanzados">🧠 Conceptos Avanzados</a></li>
+            <li><a href="#expresiones-regulares" data-section="expresiones-regulares">🔍 Expresiones Regulares</a></li>
+            <li><a href="#mejores-practicas" data-section="mejores-practicas">✨ Mejores Prácticas</a></li>
             <li><a href="#test" data-section="test">🧪 Test Interactivo</a></li>
         </ul>
     </nav>
@@ -52,8 +57,8 @@
             <h2>5.1.1. ¿Qué es la POO?</h2>
             
             <div class="content-block">
-                <p>La POO es uno de los paradigmas de programación más usados de los últimos 20 años, ya que aporta un nuevo enfoque para la resolución de problemas complejos que se plantean en la programación estructurada. Intenta cambiar el punto de vista procedimental (los pasos a seguir para resolver el problema) por un punto de vista centrado en la propia naturaleza del problema y los elementos que intervienen (formato de los datos y sus interacciones).</p>
-                
+                <p>La <strong>POO</strong> es uno de los paradigmas de programación más usados de los últimos 20 años, ya que aporta un nuevo enfoque para la resolución de problemas complejos que se plantean en la programación estructurada. Intenta cambiar el punto de vista procedimental (los pasos a seguir para resolver el problema) por un punto de vista centrado en la propia naturaleza del problema y los elementos que intervienen (formato de los datos y sus interacciones).</p>
+
                 <p><mark>La idea central consiste en unificar en un mismo elemento, llamado objeto, tanto los datos como las funciones que lo manipulan,</mark> de manera que se alcanza un mayor grado de modularidad. Así, puede tomarse cada entidad de un problema y representarla como un objeto, definiendo sus propiedades (atributos) y sus métodos (acciones o funciones).</p>
                 
                 <h3>Ejemplo práctico:</h3>
@@ -104,9 +109,9 @@ vehiculo.frenar();</code></pre>
             
             <div class="content-block">
                 <p>Las características que debe tener un modelo para considerarse orientado a objetos son las siguientes:</p>
-                
+
                 <article class="feature">
-                    <h3>1. Abstracción</h3>
+                    <h3>1. <span class="concepto">Abstracción</span></h3>
                     <p><mark>La abstracción permite reducir la complejidad del código</mark> puesto que se aíslan los componentes esenciales de aquellos que no lo son. Se trata de reunir en un único objeto todas aquellas propiedades y comportamientos comunes que forman parte de una generalidad de objetos.</p>
                     <p>En definitiva, se trata de una característica que permite utilizar objetos sin conocer los detalles de su implementación, lo que facilita una mayor reutilización del código, y reduce considerablemente tanto los costes de desarrollo como de mantenimiento.</p>
                     
@@ -137,7 +142,7 @@ perro.moverse();</code></pre>
                 </article>
 
                 <article class="feature">
-                    <h3>2. Encapsulamiento</h3>
+                    <h3>2. <span class="concepto">Encapsulamiento</span></h3>
                     <p><mark>Es un mecanismo de protección que permite ocultar algunas propiedades y métodos de los objetos,</mark> de manera que solo se puedan cambiar por medio de las operaciones definidas para ese objeto.</p>
                     
                     <div class="code-example">
@@ -148,7 +153,7 @@ class CuentaBancaria {
         // Propiedad privada (convención con _)
         this._saldo = saldoInicial;
     }
-    
+
     // Método público para obtener saldo
     obtenerSaldo() {
         return this._saldo;
@@ -184,7 +189,7 @@ console.log("Saldo final:", cuenta.obtenerSaldo());</code></pre>
                 </article>
 
                 <article class="feature">
-                    <h3>3. Herencia</h3>
+                    <h3>3. <span class="concepto">Herencia</span></h3>
                     <p><mark>Es el mecanismo por el que una clase permite heredar las características (propiedades y métodos) de otra clase.</mark> Esto facilita que se puedan definir nuevas clases basadas en otras ya existentes, generando así una jerarquía de clases dentro de la aplicación.</p>
                     <p>Si una clase hereda de otra obtiene sus propiedades y métodos pudiendo añadir otros nuevos específicos de esa nueva clase.</p>
                     
@@ -250,7 +255,7 @@ moto.hacerCaballito(); // Método propio</code></pre>
                 </article>
 
                 <article class="feature">
-                    <h3>4. Polimorfismo</h3>
+                    <h3>4. <span class="concepto">Polimorfismo</span></h3>
                     <p><mark>El polimorfismo es una característica que permite que distintos tipos de objetos tengan métodos con el mismo nombre,</mark> de manera que puedan realizar una misma acción de forma diferente.</p>
                     <p>Por ejemplo, modelando una academia de formación se pueden tener una clase madre llamada Miembro (con un método llamado Cobrar) y dos clases derivadas llamadas Profesor y Alumno. De esta forma, tanto Profesor como Alumno podrían ejecutar el método Cobrar y obtener resultados diferentes.</p>
                     
@@ -314,9 +319,9 @@ miembros.forEach(miembro => miembro.cobrar()); // Cada uno ejecuta su versión</
             
             <div class="content-block">
                 <p>Tal y como se concibe de manera formal la POO, es necesario que el modelo de programación esté basado en clases. Pero <mark>JavaScript no es un lenguaje basado en clases, sino basado en prototipos.</mark></p>
-                
+
                 <p>Según la documentación de Mozilla: «JavaScript es un lenguaje basado en prototipos, toma el concepto de objeto prototípico, un objeto que se utiliza como una plantilla a partir de la cual se obtiene el conjunto inicial de propiedades de un nuevo objeto».</p>
-                
+
                 <p>Toda aplicación JavaScript usa objetos y basa su lógica en las interacciones entre ellos. También es posible crear objetos sin utilizar clases. En su caso, utiliza prototipos que, igualmente, permiten heredar propiedades y métodos, y añadir otros específicos.</p>
                 
                 <h3>Creación de objetos en JavaScript:</h3>
@@ -399,13 +404,1344 @@ perro.ladrar(); // Método propio</code></pre>
             </div>
         </section>
 
+        <!-- Sección Patrones de Diseño -->
+        <section id="patrones-diseno" class="content-section">
+            <h2>🏗️ Patrones de Diseño en JavaScript</h2>
+
+            <div class="content-block">
+                <p>Los patrones de diseño son soluciones probadas y reutilizables a problemas comunes en el desarrollo de software. En JavaScript, estos patrones nos ayudan a escribir código más organizado, mantenible y escalable.</p>
+
+                <article class="feature">
+                    <h3>1. Patrón <span class="concepto">Módulo</span> (Module Pattern)</h3>
+                    <p><mark>El patrón módulo encapsula lógica privada y expone solo lo necesario,</mark> creando una API limpia y evitando la contaminación del espacio global.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Patrón Módulo:</h4>
+                        <pre><code class="language-javascript">// Patrón Módulo usando IIFE (Immediately Invoked Function Expression)
+const Calculadora = (function() {
+    // Propiedad privada
+    let memoria = 0;
+
+    // Función privada
+    function validarNumero(num) {
+        return typeof num === 'number' && !isNaN(num);
+    }
+
+    // API pública
+    return {
+        sumar: function(a, b) {
+            if (!validarNumero(a) || !validarNumero(b)) {
+                throw new Error('Ambos parámetros deben ser números');
+            }
+            return a + b;
+        },
+
+        restar: function(a, b) {
+            if (!validarNumero(a) || !validarNumero(b)) {
+                throw new Error('Ambos parámetros deben ser números');
+            }
+            return a - b;
+        },
+
+        guardarEnMemoria: function(valor) {
+            if (validarNumero(valor)) {
+                memoria = valor;
+                console.log(`Guardado en memoria: ${valor}`);
+            }
+        },
+
+        obtenerMemoria: function() {
+            return memoria;
+        },
+
+        limpiarMemoria: function() {
+            memoria = 0;
+            console.log('Memoria limpiada');
+        }
+    };
+})();
+
+// Uso del módulo
+console.log(Calculadora.sumar(5, 3));        // 8
+console.log(Calculadora.restar(10, 4));     // 6
+Calculadora.guardarEnMemoria(42);
+console.log(Calculadora.obtenerMemoria());  // 42
+
+// Intentar acceder a propiedades privadas (no funciona)
+// console.log(Calculadora.memoria);         // undefined
+// console.log(Calculadora.validarNumero);   // undefined</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>2. Patrón Constructor</h3>
+                    <p><mark>El patrón constructor crea objetos usando funciones constructoras,</mark> permitiendo crear múltiples instancias con las mismas propiedades y métodos.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Patrón Constructor:</h4>
+                        <pre><code class="language-javascript">// Función constructora
+function Usuario(nombre, email, edad) {
+    // Propiedades de instancia
+    this.nombre = nombre;
+    this.email = email;
+    this.edad = edad;
+    this.fechaRegistro = new Date();
+
+    // Método de instancia
+    this.saludar = function() {
+        console.log(`Hola, soy ${this.nombre}`);
+    };
+}
+
+// Agregar métodos al prototipo (más eficiente)
+Usuario.prototype.obtenerInfo = function() {
+    return `${this.nombre} (${this.edad} años) - ${this.email}`;
+};
+
+Usuario.prototype.esMayorDeEdad = function() {
+    return this.edad >= 18;
+};
+
+// Crear instancias
+const usuario1 = new Usuario('Ana García', 'ana@email.com', 25);
+const usuario2 = new Usuario('Carlos López', 'carlos@email.com', 17);
+
+console.log(usuario1.obtenerInfo());     // "Ana García (25 años) - ana@email.com"
+console.log(usuario1.esMayorDeEdad());   // true
+console.log(usuario2.esMayorDeEdad());   // false
+
+// Verificar instancia
+console.log(usuario1 instanceof Usuario); // true</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>3. Patrón Factory (Fábrica)</h3>
+                    <p><mark>El patrón factory crea objetos sin especificar la clase exacta,</mark> delegando la creación a un método que decide qué tipo de objeto crear basado en parámetros.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Patrón Factory:</h4>
+                        <pre><code class="language-javascript">// Factory para crear diferentes tipos de vehículos
+const VehiculoFactory = {
+    crearVehiculo: function(tipo, marca, modelo, color) {
+        switch(tipo.toLowerCase()) {
+            case 'coche':
+                return new Coche(marca, modelo, color);
+            case 'moto':
+                return new Moto(marca, modelo, color);
+            case 'camion':
+                return new Camion(marca, modelo, color);
+            default:
+                throw new Error(`Tipo de vehículo no soportado: ${tipo}`);
+        }
+    }
+};
+
+// Clases base
+function Coche(marca, modelo, color) {
+    this.tipo = 'Coche';
+    this.marca = marca;
+    this.modelo = modelo;
+    this.color = color;
+    this.ruedas = 4;
+}
+
+function Moto(marca, modelo, color) {
+    this.tipo = 'Moto';
+    this.marca = marca;
+    this.modelo = modelo;
+    this.color = color;
+    this.ruedas = 2;
+}
+
+function Camion(marca, modelo, color) {
+    this.tipo = 'Camión';
+    this.marca = marca;
+    this.modelo = modelo;
+    this.color = color;
+    this.ruedas = 6;
+}
+
+// Método común para todos los vehículos
+Vehiculo.prototype.obtenerDescripcion = function() {
+    return `${this.tipo}: ${this.marca} ${this.modelo} - Color: ${this.color} - Ruedas: ${this.ruedas}`;
+};
+
+// Uso del factory
+const coche = VehiculoFactory.crearVehiculo('coche', 'Toyota', 'Corolla', 'Rojo');
+const moto = VehiculoFactory.crearVehiculo('moto', 'Honda', 'CBR', 'Azul');
+const camion = VehiculoFactory.crearVehiculo('camion', 'Volvo', 'FH', 'Blanco');
+
+console.log(coche.obtenerDescripcion());
+console.log(moto.obtenerDescripcion());
+console.log(camion.obtenerDescripcion());</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>4. Patrón Singleton</h3>
+                    <p><mark>El patrón singleton asegura que solo exista una instancia de una clase,</mark> útil para configuraciones globales, conexiones a base de datos, o gestores de estado.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Patrón Singleton:</h4>
+                        <pre><code class="language-javascript">// Singleton para configuración de aplicación
+const ConfiguracionApp = (function() {
+    let instancia = null;
+
+    function crearInstancia() {
+        const configuracion = {
+            tema: 'oscuro',
+            idioma: 'es',
+            notificaciones: true,
+            version: '1.0.0',
+
+            // Métodos para modificar configuración
+            cambiarTema: function(nuevoTema) {
+                if (['claro', 'oscuro', 'auto'].includes(nuevoTema)) {
+                    this.tema = nuevoTema;
+                    console.log(`Tema cambiado a: ${nuevoTema}`);
+                } else {
+                    console.log('Tema no válido');
+                }
+            },
+
+            cambiarIdioma: function(nuevoIdioma) {
+                this.idioma = nuevoIdioma;
+                console.log(`Idioma cambiado a: ${nuevoIdioma}`);
+            },
+
+            toggleNotificaciones: function() {
+                this.notificaciones = !this.notificaciones;
+                console.log(`Notificaciones: ${this.notificaciones ? 'activadas' : 'desactivadas'}`);
+            },
+
+            obtenerConfiguracion: function() {
+                return {
+                    tema: this.tema,
+                    idioma: this.idioma,
+                    notificaciones: this.notificaciones,
+                    version: this.version
+                };
+            }
+        };
+        return configuracion;
+    }
+
+    return {
+        obtenerInstancia: function() {
+            if (!instancia) {
+                instancia = crearInstancia();
+                console.log('Nueva instancia de configuración creada');
+            }
+            return instancia;
+        }
+    };
+})();
+
+// Uso del singleton
+const config1 = ConfiguracionApp.obtenerInstancia();
+const config2 = ConfiguracionApp.obtenerInstancia();
+
+console.log(config1 === config2); // true (misma instancia)
+
+config1.cambiarTema('claro');
+console.log(config2.obtenerConfiguracion()); // Refleja el cambio en config1</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección Programación Asíncrona -->
+        <section id="programacion-asincrona" class="content-section">
+            <h2>🔄 Programación Asíncrona en JavaScript</h2>
+
+            <div class="content-block">
+                <p>JavaScript es un lenguaje de un solo hilo, pero puede manejar operaciones asíncronas. La programación asíncrona permite ejecutar código sin bloquear el hilo principal, siendo esencial para operaciones como llamadas a APIs, lectura de archivos, o temporizadores.</p>
+
+                <article class="feature">
+                    <h3>1. <span class="concepto">Callbacks</span></h3>
+                    <p><mark>Los callbacks son funciones que se pasan como argumentos a otras funciones</mark> y se ejecutan cuando la operación asíncrona se completa.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Callbacks:</h4>
+                        <pre><code class="language-javascript">// Función que simula una operación asíncrona
+function obtenerDatosUsuario(id, callback) {
+    console.log('Buscando usuario...');
+
+    // Simular delay de red
+    setTimeout(() => {
+        const usuarios = {
+            1: { id: 1, nombre: 'Ana', email: 'ana@email.com' },
+            2: { id: 2, nombre: 'Carlos', email: 'carlos@email.com' },
+            3: { id: 3, nombre: 'María', email: 'maria@email.com' }
+        };
+
+        const usuario = usuarios[id];
+        if (usuario) {
+            callback(null, usuario); // null = sin error
+        } else {
+            callback(new Error('Usuario no encontrado'), null);
+        }
+    }, 2000);
+}
+
+// Uso de callbacks
+obtenerDatosUsuario(1, (error, usuario) => {
+    if (error) {
+        console.error('Error:', error.message);
+    } else {
+        console.log('Usuario encontrado:', usuario);
+    }
+});
+
+obtenerDatosUsuario(5, (error, usuario) => {
+    if (error) {
+        console.error('Error:', error.message);
+    } else {
+        console.log('Usuario encontrado:', usuario);
+    }
+});
+
+// Callback Hell - Problema común con callbacks anidados
+obtenerDatosUsuario(1, (error, usuario) => {
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    console.log('Usuario:', usuario.nombre);
+
+    // Obtener posts del usuario
+    obtenerPostsUsuario(usuario.id, (error, posts) => {
+        if (error) {
+            console.error(error);
+            return;
+        }
+
+        console.log('Posts:', posts);
+
+        // Obtener comentarios del primer post
+        if (posts.length > 0) {
+            obtenerComentariosPost(posts[0].id, (error, comentarios) => {
+                if (error) {
+                    console.error(error);
+                    return;
+                }
+
+                console.log('Comentarios:', comentarios);
+            });
+        }
+    });
+});
+
+// Funciones auxiliares para el ejemplo
+function obtenerPostsUsuario(userId, callback) {
+    setTimeout(() => {
+        const posts = [
+            { id: 1, userId: 1, titulo: 'Mi primer post' },
+            { id: 2, userId: 1, titulo: 'Aprendiendo JavaScript' }
+        ];
+        callback(null, posts.filter(p => p.userId === userId));
+    }, 1500);
+}
+
+function obtenerComentariosPost(postId, callback) {
+    setTimeout(() => {
+        const comentarios = [
+            { id: 1, postId: 1, texto: '¡Excelente post!' },
+            { id: 2, postId: 1, texto: 'Muy útil, gracias' }
+        ];
+        callback(null, comentarios.filter(c => c.postId === postId));
+    }, 1000);
+}</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>2. <span class="concepto">Promises</span></h3>
+                    <p><mark>Las Promises representan el resultado eventual de una operación asíncrona,</mark> resolviendo el problema del "callback hell" con una API más limpia.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Promises:</h4>
+                        <pre><code class="language-javascript">// Crear una Promise
+function obtenerDatosUsuarioPromise(id) {
+    return new Promise((resolve, reject) => {
+        console.log('Buscando usuario con Promise...');
+
+        setTimeout(() => {
+            const usuarios = {
+                1: { id: 1, nombre: 'Ana', email: 'ana@email.com' },
+                2: { id: 2, nombre: 'Carlos', email: 'carlos@email.com' }
+            };
+
+            const usuario = usuarios[id];
+            if (usuario) {
+                resolve(usuario); // Éxito
+            } else {
+                reject(new Error('Usuario no encontrado')); // Error
+            }
+        }, 2000);
+    });
+}
+
+// Usar una Promise
+obtenerDatosUsuarioPromise(1)
+    .then(usuario => {
+        console.log('Usuario encontrado:', usuario);
+        return usuario;
+    })
+    .catch(error => {
+        console.error('Error:', error.message);
+    });
+
+// Encadenamiento de Promises (solución al callback hell)
+obtenerDatosUsuarioPromise(1)
+    .then(usuario => {
+        console.log('Usuario:', usuario.nombre);
+        return obtenerPostsUsuarioPromise(usuario.id);
+    })
+    .then(posts => {
+        console.log('Posts:', posts);
+        if (posts.length > 0) {
+            return obtenerComentariosPostPromise(posts[0].id);
+        }
+    })
+    .then(comentarios => {
+        console.log('Comentarios:', comentarios);
+    })
+    .catch(error => {
+        console.error('Error en la cadena:', error.message);
+    });
+
+// Promise.all - Ejecutar múltiples promises en paralelo
+const promises = [
+    obtenerDatosUsuarioPromise(1),
+    obtenerDatosUsuarioPromise(2)
+];
+
+Promise.all(promises)
+    .then(usuarios => {
+        console.log('Todos los usuarios:', usuarios);
+    })
+    .catch(error => {
+        console.error('Error al obtener usuarios:', error.message);
+    });
+
+// Promise.race - Obtener el resultado de la primera promise que se complete
+Promise.race(promises)
+    .then(primerUsuario => {
+        console.log('Primer usuario listo:', primerUsuario);
+    });
+
+// Funciones auxiliares con Promises
+function obtenerPostsUsuarioPromise(userId) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const posts = [
+                { id: 1, userId: 1, titulo: 'Mi primer post' },
+                { id: 2, userId: 1, titulo: 'Aprendiendo JavaScript' }
+            ];
+            resolve(posts.filter(p => p.userId === userId));
+        }, 1500);
+    });
+}
+
+function obtenerComentariosPostPromise(postId) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const comentarios = [
+                { id: 1, postId: 1, texto: '¡Excelente post!' },
+                { id: 2, postId: 1, texto: 'Muy útil, gracias' }
+            ];
+            resolve(comentarios.filter(c => c.postId === postId));
+        }, 1000);
+    });
+}</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>3. <span class="concepto">Async/Await</span></h3>
+                    <p><mark>Async/await es una sintaxis más moderna y legible para trabajar con Promises,</mark> haciendo que el código asíncrono se vea y comporte como código síncrono.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Async/Await:</h4>
+                        <pre><code class="language-javascript">// Función async que retorna una Promise implícitamente
+async function obtenerUsuarioCompleto(id) {
+    try {
+        console.log('Iniciando búsqueda de usuario completo...');
+
+        // await pausa la ejecución hasta que la Promise se resuelva
+        const usuario = await obtenerDatosUsuarioPromise(id);
+        console.log('Usuario obtenido:', usuario.nombre);
+
+        const posts = await obtenerPostsUsuarioPromise(usuario.id);
+        console.log('Posts obtenidos:', posts.length);
+
+        if (posts.length > 0) {
+            const comentarios = await obtenerComentariosPostPromise(posts[0].id);
+            console.log('Comentarios obtenidos:', comentarios.length);
+
+            // Retornar objeto completo
+            return {
+                usuario,
+                posts,
+                comentariosDelPrimerPost: comentarios
+            };
+        }
+
+        return { usuario, posts, comentariosDelPrimerPost: [] };
+
+    } catch (error) {
+        console.error('Error en obtenerUsuarioCompleto:', error.message);
+        throw error; // Re-lanzar el error para que el caller lo maneje
+    }
+}
+
+// Uso de async/await
+async function ejecutarBusqueda() {
+    try {
+        const resultado = await obtenerUsuarioCompleto(1);
+        console.log('Resultado completo:', resultado);
+    } catch (error) {
+        console.error('Error en la búsqueda:', error.message);
+    }
+}
+
+// Ejecutar
+ejecutarBusqueda();
+
+// Manejo de múltiples operaciones asíncronas
+async function procesarMultiplesUsuarios(ids) {
+    const resultados = [];
+
+    // Procesar uno por uno (secuencial)
+    for (const id of ids) {
+        try {
+            const resultado = await obtenerUsuarioCompleto(id);
+            resultados.push(resultado);
+        } catch (error) {
+            console.error(`Error procesando usuario ${id}:`, error.message);
+        }
+    }
+
+    return resultados;
+}
+
+// Procesar en paralelo con Promise.all
+async function procesarMultiplesUsuariosParalelo(ids) {
+    try {
+        const promises = ids.map(id => obtenerUsuarioCompleto(id));
+        const resultados = await Promise.all(promises);
+        return resultados;
+    } catch (error) {
+        console.error('Error en procesamiento paralelo:', error.message);
+        throw error;
+    }
+}
+
+// Uso
+async function demoProcesamiento() {
+    const ids = [1, 2];
+
+    console.log('Procesamiento secuencial:');
+    const resultadosSecuenciales = await procesarMultiplesUsuarios(ids);
+    console.log('Resultados secuenciales:', resultadosSecuenciales);
+
+    console.log('Procesamiento paralelo:');
+    const resultadosParalelos = await procesarMultiplesUsuariosParalelo(ids);
+    console.log('Resultados paralelos:', resultadosParalelos);
+}
+
+// Ejecutar demo
+demoProcesamiento();</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección Manejo de Errores -->
+        <section id="manejo-errores" class="content-section">
+            <h2>🚨 Manejo de Errores en JavaScript</h2>
+
+            <div class="content-block">
+                <p>El manejo adecuado de errores es crucial para crear aplicaciones robustas. JavaScript proporciona varios mecanismos para capturar y gestionar errores, desde try/catch hasta errores personalizados.</p>
+
+                <article class="feature">
+                    <h3>1. <span class="concepto">Try/Catch</span></h3>
+                    <p><mark>Try/catch permite capturar excepciones y manejarlas apropiadamente</mark> sin que el programa se detenga abruptamente.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Try/Catch Básico:</h4>
+                        <pre><code class="language-javascript">// Función que puede lanzar un error
+function dividir(a, b) {
+    if (b === 0) {
+        throw new Error('No se puede dividir por cero');
+    }
+    return a / b;
+}
+
+// Uso de try/catch
+function calculadoraSegura() {
+    try {
+        console.log('Resultado 1:', dividir(10, 2));    // 5
+        console.log('Resultado 2:', dividir(8, 0));     // Error
+        console.log('Resultado 3:', dividir(6, 3));     // No se ejecuta
+    } catch (error) {
+        console.error('Error capturado:', error.message);
+        console.error('Stack trace:', error.stack);
+    } finally {
+        console.log('Este código siempre se ejecuta (finally)');
+    }
+}
+
+calculadoraSegura();
+
+// Try/catch con diferentes tipos de errores
+function procesarDatos(datos) {
+    try {
+        // Validar que sea un array
+        if (!Array.isArray(datos)) {
+            throw new TypeError('Los datos deben ser un array');
+        }
+
+        // Validar que no esté vacío
+        if (datos.length === 0) {
+            throw new RangeError('El array no puede estar vacío');
+        }
+
+        // Procesar datos
+        const resultado = datos.map(item => {
+            if (typeof item !== 'number') {
+                throw new TypeError('Todos los elementos deben ser números');
+            }
+            return item * 2;
+        });
+
+        return resultado;
+
+    } catch (error) {
+        // Manejar diferentes tipos de errores
+        switch(error.constructor) {
+            case TypeError:
+                console.error('Error de tipo:', error.message);
+                break;
+            case RangeError:
+                console.error('Error de rango:', error.message);
+                break;
+            default:
+                console.error('Error desconocido:', error.message);
+        }
+
+        // Re-lanzar el error si es necesario
+        throw error;
+    }
+}
+
+// Pruebas
+try {
+    console.log(procesarDatos([1, 2, 3, 4]));     // [2, 4, 6, 8]
+    console.log(procesarDatos([]));                // Error
+    console.log(procesarDatos('no soy array'));    // Error
+    console.log(procesarDatos([1, '2', 3]));       // Error
+} catch (error) {
+    console.error('Error final:', error.message);
+}</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>2. Errores Personalizados</h3>
+                    <p><mark>Crear errores personalizados permite una mejor categorización y manejo específico</mark> de diferentes tipos de errores en la aplicación.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Errores Personalizados:</h4>
+                        <pre><code class="language-javascript">// Clase base para errores personalizados
+class ErrorAplicacion extends Error {
+    constructor(mensaje, codigo = 'ERROR_GENERICO') {
+        super(mensaje);
+        this.name = 'ErrorAplicacion';
+        this.codigo = codigo;
+        this.fecha = new Date();
+    }
+}
+
+// Errores específicos para validación
+class ErrorValidacion extends ErrorAplicacion {
+    constructor(campo, valor, razon) {
+        super(`Error de validación en campo '${campo}': ${razon}`, 'VALIDACION_ERROR');
+        this.name = 'ErrorValidacion';
+        this.campo = campo;
+        this.valor = valor;
+        this.razon = razon;
+    }
+}
+
+class ErrorConexion extends ErrorAplicacion {
+    constructor(url, detalles) {
+        super(`Error de conexión a ${url}: ${detalles}`, 'CONEXION_ERROR');
+        this.name = 'ErrorConexion';
+        this.url = url;
+        this.detalles = detalles;
+    }
+}
+
+class ErrorPermisos extends ErrorAplicacion {
+    constructor(recurso, accion) {
+        super(`Permisos insuficientes para ${accion} en ${recurso}`, 'PERMISOS_ERROR');
+        this.name = 'ErrorPermisos';
+        this.recurso = recurso;
+        this.accion = accion;
+    }
+}
+
+// Función que usa errores personalizados
+function crearUsuario(datos) {
+    // Validar campos requeridos
+    if (!datos.nombre) {
+        throw new ErrorValidacion('nombre', datos.nombre, 'El nombre es requerido');
+    }
+
+    if (!datos.email) {
+        throw new ErrorValidacion('email', datos.email, 'El email es requerido');
+    }
+
+    if (!datos.edad || datos.edad < 0 || datos.edad > 150) {
+        throw new ErrorValidacion('edad', datos.edad, 'La edad debe estar entre 0 y 150');
+    }
+
+    // Simular validación de email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(datos.email)) {
+        throw new ErrorValidacion('email', datos.email, 'Formato de email inválido');
+    }
+
+    // Simular conexión a base de datos
+    const conectado = Math.random() > 0.1; // 90% de éxito
+    if (!conectado) {
+        throw new ErrorConexion('db.usuarios.com', 'Tiempo de espera agotado');
+    }
+
+    // Simular verificación de permisos
+    const tienePermisos = Math.random() > 0.2; // 80% de éxito
+    if (!tienePermisos) {
+        throw new ErrorPermisos('usuarios', 'crear');
+    }
+
+    // Si todo está bien, crear usuario
+    return {
+        id: Date.now(),
+        ...datos,
+        fechaCreacion: new Date()
+    };
+}
+
+// Función que maneja errores específicos
+function registrarUsuario(datos) {
+    try {
+        const usuario = crearUsuario(datos);
+        console.log('✅ Usuario creado exitosamente:', usuario);
+        return usuario;
+    } catch (error) {
+        // Manejar diferentes tipos de errores
+        if (error instanceof ErrorValidacion) {
+            console.error(`❌ Error de validación en ${error.campo}:`, error.razon);
+            // Podríamos mostrar un mensaje al usuario
+            mostrarMensajeError(`Campo ${error.campo}: ${error.razon}`);
+        } else if (error instanceof ErrorConexion) {
+            console.error(`🔌 Error de conexión:`, error.detalles);
+            // Podríamos intentar reconectar automáticamente
+            console.log('Intentando reconectar...');
+        } else if (error instanceof ErrorPermisos) {
+            console.error(`🔒 Error de permisos:`, error.message);
+            // Podríamos redirigir a página de login
+            console.log('Redirigiendo a login...');
+        } else {
+            console.error(`💥 Error desconocido:`, error.message);
+        }
+
+        // Log detallado para debugging
+        console.error('Detalles del error:', {
+            nombre: error.name,
+            mensaje: error.message,
+            codigo: error.codigo,
+            fecha: error.fecha,
+            stack: error.stack
+        });
+
+        throw error; // Re-lanzar si es necesario
+    }
+}
+
+// Función auxiliar para mostrar mensajes
+function mostrarMensajeError(mensaje) {
+    console.log(`📢 Mensaje al usuario: ${mensaje}`);
+}
+
+// Pruebas
+const datosUsuario = {
+    nombre: 'Ana García',
+    email: 'ana@email.com',
+    edad: 25
+};
+
+try {
+    registrarUsuario(datosUsuario);
+} catch (error) {
+    console.log('Operación fallida, pero manejada correctamente');
+}</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>3. Manejo de Errores Asíncronos</h3>
+                    <p><mark>Los errores en código asíncrono requieren un manejo especial</mark> ya que no pueden ser capturados con try/catch tradicional.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Manejo de Errores Asíncronos:</h4>
+                        <pre><code class="language-javascript">// Función asíncrona que puede fallar
+async function consultarAPI(url) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+
+    return await response.json();
+}
+
+// Manejo de errores con Promises
+function consultarUsuario(id) {
+    return consultarAPI(`https://api.ejemplo.com/usuarios/${id}`)
+        .then(usuario => {
+            console.log('Usuario obtenido:', usuario);
+            return usuario;
+        })
+        .catch(error => {
+            console.error('Error al consultar usuario:', error.message);
+
+            // Retornar un valor por defecto o re-lanzar
+            if (error.message.includes('404')) {
+                return { id, nombre: 'Usuario no encontrado', error: true };
+            }
+
+            throw error; // Re-lanzar errores no manejables
+        });
+}
+
+// Manejo de errores con async/await
+async function consultarUsuarioCompleto(id) {
+    try {
+        const usuario = await consultarAPI(`https://api.ejemplo.com/usuarios/${id}`);
+        const posts = await consultarAPI(`https://api.ejemplo.com/usuarios/${id}/posts`);
+
+        return {
+            usuario,
+            posts,
+            totalPosts: posts.length
+        };
+    } catch (error) {
+        // Log del error
+        console.error(`Error consultando usuario ${id}:`, error.message);
+
+        // Dependiendo del tipo de error, manejarlo diferente
+        if (error.message.includes('404')) {
+            throw new Error(`Usuario ${id} no existe`);
+        } else if (error.message.includes('500')) {
+            throw new Error('Error interno del servidor, intenta más tarde');
+        } else if (error.name === 'TypeError') {
+            throw new Error('Error de conexión, verifica tu internet');
+        }
+
+        // Re-lanzar error desconocido
+        throw error;
+    }
+}
+
+// Función con reintentos automáticos
+async function consultarConReintentos(url, maxReintentos = 3) {
+    let ultimoError;
+
+    for (let intento = 1; intento <= maxReintentos; intento++) {
+        try {
+            console.log(`Intento ${intento} de ${maxReintentos}...`);
+            return await consultarAPI(url);
+        } catch (error) {
+            ultimoError = error;
+            console.warn(`Intento ${intento} falló:`, error.message);
+
+            // Esperar antes del siguiente intento (backoff exponencial)
+            if (intento < maxReintentos) {
+                const espera = Math.pow(2, intento) * 1000; // 2s, 4s, 8s...
+                console.log(`Esperando ${espera}ms antes del siguiente intento...`);
+                await new Promise(resolve => setTimeout(resolve, espera));
+            }
+        }
+    }
+
+    throw new Error(`Fallaron todos los ${maxReintentos} intentos. Último error: ${ultimoError.message}`);
+}
+
+// Función que maneja múltiples operaciones con error handling
+async function procesarUsuarios(ids) {
+    const resultados = {
+        exitosos: [],
+        errores: []
+    };
+
+    // Procesar todos los usuarios en paralelo
+    const promesas = ids.map(async (id) => {
+        try {
+            const usuario = await consultarConReintentos(`https://api.ejemplo.com/usuarios/${id}`);
+            resultados.exitosos.push({ id, usuario });
+        } catch (error) {
+            resultados.errores.push({ id, error: error.message });
+        }
+    });
+
+    // Esperar a que todas las operaciones terminen
+    await Promise.all(promesas);
+
+    return resultados;
+}
+
+// Uso de las funciones
+async function demoManejoErrores() {
+    try {
+        // Consultar usuario específico
+        const usuario = await consultarUsuario(1);
+        console.log('Resultado:', usuario);
+
+        // Procesar múltiples usuarios
+        const resultadoMultiple = await procesarUsuarios([1, 2, 999]);
+        console.log('Resultados múltiples:', resultadoMultiple);
+
+    } catch (error) {
+        console.error('Error general:', error.message);
+    }
+}
+
+// Ejecutar demo
+demoManejoErrores();</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección Conceptos Avanzados -->
+        <section id="conceptos-avanzados" class="content-section">
+            <h2>🧠 Conceptos Avanzados de JavaScript</h2>
+
+            <div class="content-block">
+                <p>Beyond the basics of POO, JavaScript has several advanced concepts that are crucial for writing efficient and maintainable code. Understanding these concepts will help you become a better developer.</p>
+
+                <article class="feature">
+                    <h3>1. <span class="concepto">Closures</span></h3>
+                    <p><mark>Un closure es la capacidad de una función de recordar y acceder a variables</mark> de su ámbito léxico (scope) incluso cuando la función se ejecuta fuera de ese ámbito.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Closures:</h4>
+                        <pre><code class="language-javascript">// Closure básico
+function crearContador() {
+    let contador = 0; // Variable privada
+
+    return {
+        incrementar: function() {
+            contador++;
+            return contador;
+        },
+        decrementar: function() {
+            contador--;
+            return contador;
+        },
+        obtenerValor: function() {
+            return contador;
+        },
+        reset: function() {
+            contador = 0;
+            return contador;
+        }
+    };
+}
+
+const contador1 = crearContador();
+const contador2 = crearContador();
+
+console.log(contador1.incrementar()); // 1
+console.log(contador1.incrementar()); // 2
+console.log(contador2.incrementar()); // 1 (independiente)
+console.log(contador1.obtenerValor()); // 2
+
+// Closure para encapsulación
+function crearBanco() {
+    const cuentas = new Map(); // Almacenamiento privado
+
+    return {
+        crearCuenta: function(id, saldoInicial = 0) {
+            if (cuentas.has(id)) {
+                throw new Error('Cuenta ya existe');
+            }
+            cuentas.set(id, { saldo: saldoInicial, transacciones: [] });
+            return `Cuenta ${id} creada con saldo: ${saldoInicial}`;
+        },
+
+        depositar: function(id, cantidad) {
+            if (!cuentas.has(id)) {
+                throw new Error('Cuenta no existe');
+            }
+            if (cantidad <= 0) {
+                throw new Error('Cantidad debe ser positiva');
+            }
+
+            const cuenta = cuentas.get(id);
+            cuenta.saldo += cantidad;
+            cuenta.transacciones.push({ tipo: 'deposito', cantidad, fecha: new Date() });
+
+            return `Depósito exitoso. Nuevo saldo: ${cuenta.saldo}`;
+        },
+
+        retirar: function(id, cantidad) {
+            const cuenta = cuentas.get(id);
+            if (!cuenta) {
+                throw new Error('Cuenta no existe');
+            }
+            if (cantidad <= 0) {
+                throw new Error('Cantidad debe ser positiva');
+            }
+            if (cantidad > cuenta.saldo) {
+                throw new Error('Saldo insuficiente');
+            }
+
+            cuenta.saldo -= cantidad;
+            cuenta.transacciones.push({ tipo: 'retiro', cantidad, fecha: new Date() });
+
+            return `Retiro exitoso. Nuevo saldo: ${cuenta.saldo}`;
+        },
+
+        consultarSaldo: function(id) {
+            const cuenta = cuentas.get(id);
+            return cuenta ? cuenta.saldo : null;
+        },
+
+        obtenerTransacciones: function(id) {
+            const cuenta = cuentas.get(id);
+            return cuenta ? [...cuenta.transacciones] : null;
+        }
+    };
+}
+
+const banco = crearBanco();
+banco.crearCuenta('001', 1000);
+console.log(banco.depositar('001', 500));    // Depósito exitoso...
+console.log(banco.retirar('001', 200));     // Retiro exitoso...
+console.log(banco.consultarSaldo('001'));   // 1300
+
+// Closure en bucles (problema común)
+function crearFunciones() {
+    const funciones = [];
+
+    for (var i = 0; i < 3; i++) {
+        funciones.push(function() {
+            console.log('Valor de i:', i); // Siempre imprime 3
+        });
+    }
+
+    return funciones;
+}
+
+const funcs = crearFunciones();
+funcs[0](); // 3
+funcs[1](); // 3
+funcs[2](); // 3
+
+// Solución con let o closure inmediato
+function crearFuncionesCorrectas() {
+    const funciones = [];
+
+    for (let i = 0; i < 3; i++) {
+        funciones.push(function() {
+            console.log('Valor de i:', i); // 0, 1, 2
+        });
+    }
+
+    return funciones;
+}
+
+const funcsCorrectas = crearFuncionesCorrectas();
+funcsCorrectas[0](); // 0
+funcsCorrectas[1](); // 1
+funcsCorrectas[2](); // 2</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>2. <span class="concepto">Hoisting</span></h3>
+                    <p><mark>El hoisting es el comportamiento de JavaScript de mover las declaraciones</mark> de variables y funciones al inicio de su ámbito antes de la ejecución del código.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Hoisting:</h4>
+                        <pre><code class="language-javascript">// Hoisting con funciones
+console.log(saludar()); // "Hola, mundo!"
+
+function saludar() {
+    return "Hola, mundo!";
+}
+
+// Esto es equivalente a:
+// function saludar() {
+//     return "Hola, mundo!";
+// }
+// console.log(saludar());
+
+// Hoisting con var
+console.log(variableVar); // undefined (no error)
+var variableVar = "Estoy declarada con var";
+
+// Esto es equivalente a:
+// var variableVar;
+// console.log(variableVar); // undefined
+// variableVar = "Estoy declarada con var";
+
+// Hoisting con let/const (ReferenceError)
+try {
+    console.log(variableLet); // ReferenceError
+} catch (error) {
+    console.error("Error con let:", error.message);
+}
+let variableLet = "Estoy declarada con let";
+
+// Hoisting con funciones expresadas
+try {
+    console.log(funcionExpresada()); // TypeError: funcionExpresada is not a function
+} catch (error) {
+    console.error("Error con función expresada:", error.message);
+}
+
+var funcionExpresada = function() {
+    return "Función expresada";
+};
+
+// Esto funciona porque la declaración se hoistea
+console.log(funcionExpresada()); // "Función expresada"
+
+// Ejemplo práctico de hoisting en un módulo
+function calculadora() {
+    // Todas estas variables se "hoistean" al inicio
+    var resultado = 0;
+    var operaciones = [];
+
+    return {
+        sumar: function(a, b) {
+            resultado = a + b;
+            operaciones.push(`sumar(${a}, ${b}) = ${resultado}`);
+            return resultado;
+        },
+
+        restar: function(a, b) {
+            resultado = a - b;
+            operaciones.push(`restar(${a}, ${b}) = ${resultado}`);
+            return resultado;
+        },
+
+        obtenerResultado: function() {
+            return resultado;
+        },
+
+        obtenerHistorial: function() {
+            return operaciones;
+        }
+    };
+}
+
+const calc = calculadora();
+calc.sumar(5, 3);
+calc.restar(8, 2);
+console.log("Resultado final:", calc.obtenerResultado());
+console.log("Historial:", calc.obtenerHistorial());
+
+// Problema común: hoisting en condicionales
+function problemaComun() {
+    if (false) {
+        var variableProblematica = "Nunca se declara";
+    }
+
+    // Pero la declaración se hoistea
+    console.log(variableProblematica); // undefined, no ReferenceError
+
+    // Esto puede causar bugs difíciles de detectar
+    if (variableProblematica === undefined) {
+        console.log("La variable existe pero es undefined");
+    }
+}
+
+problemaComun();
+
+// Mejores prácticas para evitar problemas con hoisting
+function buenasPracticas() {
+    // 1. Usa let/const en lugar de var
+    // 2. Declara variables al inicio del scope
+    // 3. Usa funciones declaradas cuando necesites hoisting
+    // 4. Evita depender del hoisting para lógica importante
+
+    // Ejemplo correcto
+    let resultado = 0;
+    const operaciones = [];
+
+    function registrarOperacion(operacion) {
+        operaciones.push(operacion);
+        console.log(`Operación registrada: ${operacion}`);
+    }
+
+    // Las funciones se pueden usar antes de su declaración
+    registrarOperacion("inicio");
+
+    return {
+        ejecutar: function(tipo, a, b) {
+            let res;
+            switch(tipo) {
+                case 'suma':
+                    res = a + b;
+                    break;
+                case 'resta':
+                    res = a - b;
+                    break;
+                default:
+                    throw new Error('Operación no soportada');
+            }
+            resultado = res;
+            registrarOperacion(`${tipo}(${a}, ${b}) = ${res}`);
+            return res;
+        },
+
+        obtenerEstado: function() {
+            return { resultado, operaciones: [...operaciones] };
+        }
+    };
+}
+
+const calcBuena = buenasPracticas();
+calcBuena.ejecutar('suma', 10, 5);
+calcBuena.ejecutar('resta', 15, 3);
+console.log(calcBuena.obtenerEstado());</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>3. <span class="concepto">Herencia Prototípica</span></h3>
+                    <p><mark>La herencia prototípica es el mecanismo fundamental de JavaScript</mark> para compartir propiedades y métodos entre objetos.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de Herencia Prototípica:</h4>
+                        <pre><code class="language-javascript">// Objeto prototipo
+const animal = {
+    comer: function() {
+        console.log(`${this.nombre} está comiendo`);
+    },
+
+    dormir: function() {
+        console.log(`${this.nombre} está durmiendo`);
+    }
+};
+
+// Crear objeto que hereda del prototipo
+const perro = Object.create(animal);
+perro.nombre = "Max";
+perro.ladrar = function() {
+    console.log("¡Guau guau!");
+};
+
+perro.comer();  // "Max está comiendo" (heredado)
+perro.ladrar(); // "¡Guau guau!" (propio)
+
+// Verificar cadena de prototipos
+console.log(perro.__proto__ === animal); // true
+console.log(animal.__proto__ === Object.prototype); // true
+console.log(Object.prototype.__proto__); // null
+
+// Constructor function con prototipos
+function Vehiculo(marca, modelo) {
+    this.marca = marca;
+    this.modelo = modelo;
+}
+
+// Agregar métodos al prototipo
+Vehiculo.prototype.arrancar = function() {
+    console.log(`${this.marca} ${this.modelo} está arrancando`);
+};
+
+Vehiculo.prototype.detener = function() {
+    console.log(`${this.marca} ${this.modelo} se detuvo`);
+};
+
+// Constructor que hereda
+function Coche(marca, modelo, puertas) {
+    // Llamar al constructor padre
+    Vehiculo.call(this, marca, modelo);
+    this.puertas = puertas;
+}
+
+// Heredar prototipo
+Coche.prototype = Object.create(Vehiculo.prototype);
+Coche.prototype.constructor = Coche;
+
+// Agregar métodos específicos
+Coche.prototype.abrirMaletero = function() {
+    console.log("Maletero abierto");
+};
+
+const miCoche = new Coche("Toyota", "Corolla", 4);
+miCoche.arrancar(); // Heredado
+miCoche.abrirMaletero(); // Específico
+
+console.log(miCoche instanceof Coche);     // true
+console.log(miCoche instanceof Vehiculo);  // true
+
+// Propiedad __proto__ vs prototype
+console.log(Coche.prototype); // Prototipo del constructor
+console.log(miCoche.__proto__); // Prototipo de la instancia
+
+// Modificar prototipos (cuidado!)
+const otroPerro = Object.create(animal);
+otroPerro.nombre = "Buddy";
+
+// Agregar método al prototipo (afecta a todas las instancias)
+animal.caminar = function() {
+    console.log(`${this.nombre} está caminando`);
+};
+
+perro.caminar();    // Funciona aunque se creó antes
+otroPerro.caminar(); // También funciona
+
+// Object.getPrototypeOf (método moderno)
+console.log(Object.getPrototypeOf(perro) === animal); // true
+
+// hasOwnProperty
+console.log(perro.hasOwnProperty('nombre')); // true
+console.log(perro.hasOwnProperty('comer'));  // false (heredado)
+
+// Object.keys vs for...in
+console.log(Object.keys(perro)); // ['nombre'] (solo propiedades propias)
+
+console.log('Propiedades con for...in:');
+for (let prop in perro) {
+    if (perro.hasOwnProperty(prop)) {
+        console.log(`${prop}: propio`);
+    } else {
+        console.log(`${prop}: heredado`);
+    }
+}</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- Sección Expresiones Regulares -->
         <section id="expresiones-regulares" class="content-section">
-            <h2>Expresiones Regulares en JavaScript</h2>
-            
+            <h2>🔍 Expresiones Regulares en JavaScript</h2>
+
             <div class="content-block">
-                <p>Las expresiones regulares son patrones utilizados para hacer coincidir combinaciones de caracteres en cadenas. En JavaScript, las expresiones regulares también son objetos.</p>
-                
+                <p>Las <span class="concepto">expresiones regulares</span> son <span class="tecnico">patrones</span> utilizados para hacer coincidir <span class="tecnico">combinaciones de caracteres</span> en cadenas. En <span class="tecnico">JavaScript</span>, las expresiones regulares también son <span class="concepto">objetos</span>.</p>
+
                 <h3>Creación de expresiones regulares:</h3>
                 <div class="code-example">
                     <pre><code class="language-javascript">// Método 1: Literal
@@ -582,6 +1918,474 @@ console.log(er.test("815833678")); // true
 console.log(er.test("515833678")); // false
 console.log(er.test("915833678")); // false
 console.log(er.test("61583678"));  // false (solo 8 dígitos)</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección Mejores Prácticas -->
+        <section id="mejores-practicas" class="content-section">
+            <h2>✨ Mejores Prácticas en JavaScript</h2>
+
+            <div class="content-block">
+                <p>Seguir mejores prácticas es fundamental para escribir código mantenible, eficiente y escalable. Estas recomendaciones se basan en años de experiencia en desarrollo JavaScript.</p>
+
+                <article class="feature">
+                    <h3>1. Principios <span class="concepto">SOLID</span></h3>
+                    <p><mark>SOLID es un acrónimo que representa cinco principios de diseño orientado a objetos</mark> que facilitan la creación de software mantenible y extensible.</p>
+
+                    <div class="modifier-list">
+                        <div class="modifier-item">
+                            <h4>🔸 Single Responsibility Principle (SRP)</h4>
+                            <p>Una clase debe tener una sola responsabilidad. Esto significa que una clase debe tener solo una razón para cambiar.</p>
+                            <pre><code class="language-javascript">// ❌ Mal: Una clase hace todo
+class UsuarioManager {
+    constructor() { }
+
+    crearUsuario(datos) { /* crear usuario */ }
+    validarUsuario(datos) { /* validar datos */ }
+    enviarEmailBienvenida() { /* enviar email */ }
+    guardarEnBaseDatos() { /* persistir */ }
+    generarReporte() { /* reportes */ }
+}
+
+// ✅ Bien: Separar responsabilidades
+class Usuario {
+    constructor(datos) {
+        this.validarDatos(datos);
+        Object.assign(this, datos);
+    }
+
+    validarDatos(datos) {
+        // Solo valida
+    }
+}
+
+class UsuarioRepository {
+    guardar(usuario) {
+        // Solo persiste
+    }
+}
+
+class EmailService {
+    enviarBienvenida(usuario) {
+        // Solo envía emails
+    }
+}
+
+class ReporteService {
+    generarUsuarioReporte() {
+        // Solo genera reportes
+    }
+}</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>🔸 Open/Closed Principle (OCP)</h4>
+                            <p>Las entidades deben estar abiertas para extensión pero cerradas para modificación.</p>
+                            <pre><code class="language-javascript">// ❌ Mal: Modificar clase existente
+class CalculadoraImpuestos {
+    calcularImpuestos(productos) {
+        let total = 0;
+        productos.forEach(producto => {
+            if (producto.tipo === 'libro') {
+                total += producto.precio * 0.05;
+            } else if (producto.tipo === 'comida') {
+                total += producto.precio * 0.08;
+            } // ... más tipos requieren modificar esta clase
+        });
+        return total;
+    }
+}
+
+// ✅ Bien: Extender sin modificar
+class CalculadoraImpuestos {
+    constructor() {
+        this.impuestosPorTipo = new Map();
+    }
+
+    registrarTipo(tipo, tasa) {
+        this.impuestosPorTipo.set(tipo, tasa);
+    }
+
+    calcularImpuestos(productos) {
+        return productos.reduce((total, producto) => {
+            const tasa = this.impuestosPorTipo.get(producto.tipo) || 0;
+            return total + (producto.precio * tasa);
+        }, 0);
+    }
+}
+
+// Uso
+const calc = new CalculadoraImpuestos();
+calc.registrarTipo('libro', 0.05);
+calc.registrarTipo('comida', 0.08);
+calc.registrarTipo('electronico', 0.15); // Nuevo tipo sin modificar clase</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>🔸 Liskov Substitution Principle (LSP)</h4>
+                            <p>Los objetos de una subclase deben poder reemplazar objetos de la clase padre sin alterar el funcionamiento.</p>
+                            <pre><code class="language-javascript">// ❌ Mal: Viola LSP
+class Ave {
+    volar() {
+        return "Puedo volar";
+    }
+}
+
+class Pinguino extends Ave {
+    volar() {
+        throw new Error("¡Los pingüinos no pueden volar!");
+    }
+}
+
+// ✅ Bien: Respeta LSP
+class Ave {
+    moverse() {
+        return "Me muevo";
+    }
+}
+
+class AveVoladora extends Ave {
+    volar() {
+        return "Puedo volar";
+    }
+}
+
+class AveNoVoladora extends Ave {
+    nadar() {
+        return "Puedo nadar";
+    }
+}
+
+class Pinguino extends AveNoVoladora {
+    moverse() {
+        return "Me deslizo sobre el hielo";
+    }
+
+    nadar() {
+        return "Nado muy bien";
+    }
+}</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>🔸 Interface Segregation Principle (ISP)</h4>
+                            <p>Los clientes no deben depender de interfaces que no usan.</p>
+                            <pre><code class="language-javascript">// ❌ Mal: Interface grande y genérica
+class Trabajador {
+    trabajar() { }
+    comer() { }
+    dormir() { }
+    programar() { }
+    disenhar() { }
+    gestionar() { }
+}
+
+// ✅ Bien: Interfaces específicas
+class Trabajador {
+    trabajar() { }
+    comer() { }
+    dormir() { }
+}
+
+class Programador {
+    programar() { }
+}
+
+class Disenador {
+    disenhar() { }
+}
+
+class Manager {
+    gestionar() { }
+}
+
+// Un programador puede ser Trabajador y Programador
+class Desarrollador extends Trabajador {
+    constructor() {
+        super();
+        this.programar = () => "Escribiendo código";
+    }
+}</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>🔸 Dependency Inversion Principle (DIP)</h4>
+                            <p>Los módulos de alto nivel no deben depender de módulos de bajo nivel, sino de abstracciones.</p>
+                            <pre><code class="language-javascript">// ❌ Mal: Dependencia directa
+class ServicioNotificaciones {
+    constructor() {
+        this.emailService = new EmailService(); // Dependencia concreta
+    }
+
+    notificar(mensaje) {
+        this.emailService.enviar(mensaje);
+    }
+}
+
+// ✅ Bien: Dependencia de abstracción
+class ServicioNotificaciones {
+    constructor(notificador) {
+        this.notificador = notificador; // Dependencia abstracta
+    }
+
+    notificar(mensaje) {
+        this.notificador.enviar(mensaje);
+    }
+}
+
+// Interfaces/abstracciones
+class Notificador {
+    enviar(mensaje) { }
+}
+
+class EmailNotificador extends Notificador {
+    enviar(mensaje) {
+        console.log(`Enviando email: ${mensaje}`);
+    }
+}
+
+class SMSNotificador extends Notificador {
+    enviar(mensaje) {
+        console.log(`Enviando SMS: ${mensaje}`);
+    }
+}
+
+// Uso
+const emailService = new ServicioNotificaciones(new EmailNotificador());
+const smsService = new ServicioNotificaciones(new SMSNotificador());</code></pre>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>2. Gestión de Memoria y Performance</h3>
+
+                    <div class="modifier-list">
+                        <div class="modifier-item">
+                            <h4>🗑️ Limpieza de Event Listeners</h4>
+                            <pre><code class="language-javascript">// ❌ Mal: Memory leaks
+class Componente {
+    constructor() {
+        this.manejador = () => console.log('click');
+        document.addEventListener('click', this.manejador);
+    }
+
+    // Nunca se remueve el listener
+}
+
+// ✅ Bien: Limpiar listeners
+class Componente {
+    constructor() {
+        this.manejador = () => console.log('click');
+        document.addEventListener('click', this.manejador);
+    }
+
+    destruir() {
+        document.removeEventListener('click', this.manejador);
+    }
+}
+
+// En React/Vue/Angular esto se hace automáticamente
+// pero en vanilla JS hay que ser cuidadoso</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>🔄 Limpieza de Timers</h4>
+                            <pre><code class="language-javascript">// ❌ Mal: Timers sin limpiar
+class Reloj {
+    constructor() {
+        this.intervalo = setInterval(() => {
+            console.log(new Date().toLocaleTimeString());
+        }, 1000);
+    }
+
+    // El intervalo sigue ejecutándose
+}
+
+// ✅ Bien: Limpiar timers
+class Reloj {
+    constructor() {
+        this.intervalo = setInterval(() => {
+            console.log(new Date().toLocaleTimeString());
+        }, 1000);
+    }
+
+    detener() {
+        if (this.intervalo) {
+            clearInterval(this.intervalo);
+            this.intervalo = null;
+        }
+    }
+}</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>📊 Uso eficiente de Arrays y Objetos</h4>
+                            <pre><code class="language-javascript">// ❌ Mal: Modificar arrays grandes frecuentemente
+const datos = [/* array de 1000 elementos */];
+
+// En cada iteración se crea un nuevo array
+for (let i = 0; i < datos.length; i++) {
+    datos.push(datos.shift()); // Muy ineficiente
+}
+
+// ✅ Bien: Usar la estructura de datos correcta
+class ColaCircular {
+    constructor(capacidad) {
+        this.datos = new Array(capacidad);
+        this.inicio = 0;
+        this.fin = 0;
+        this.tamano = 0;
+    }
+
+    agregar(elemento) {
+        if (this.tamano < this.datos.length) {
+            this.datos[this.fin] = elemento;
+            this.fin = (this.fin + 1) % this.datos.length;
+            this.tamano++;
+        }
+    }
+
+    remover() {
+        if (this.tamano > 0) {
+            const elemento = this.datos[this.inicio];
+            this.inicio = (this.inicio + 1) % this.datos.length;
+            this.tamano--;
+            return elemento;
+        }
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>3. Patrones y Convenciones de Código</h3>
+
+                    <div class="modifier-list">
+                        <div class="modifier-item">
+                            <h4>📝 Nombres descriptivos</h4>
+                            <pre><code class="language-javascript">// ❌ Mal
+const d = new Date();
+const n = d.getTime();
+const x = n * 2;
+
+// ✅ Bien
+const fechaActual = new Date();
+const timestamp = fechaActual.getTimestamp();
+const dobleTimestamp = timestamp * 2;</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>🔒 Constantes en mayúsculas</h4>
+                            <pre><code class="language-javascript">// ❌ Mal
+const pi = 3.14159;
+const maximoIntentos = 3;
+
+// ✅ Bien
+const PI = 3.14159;
+const MAXIMO_INTENTOS = 3;</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>🧪 Principio DRY (Don't Repeat Yourself)</h4>
+                            <pre><code class="language-javascript">// ❌ Mal: Código duplicado
+function validarEmail(email) {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(email);
+}
+
+function validarTelefono(telefono) {
+    const regex = /^\+?[\d\s\-\(\)]+$/;
+    return regex.test(telefono);
+}
+
+function validarUsuario(datos) {
+    const errores = [];
+
+    if (!validarEmail(datos.email)) {
+        errores.push('Email inválido');
+    }
+
+    if (!validarTelefono(datos.telefono)) {
+        errores.push('Teléfono inválido');
+    }
+
+    return errores;
+}
+
+// ✅ Bien: Extraer lógica común
+const Validadores = {
+    email: (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor),
+    telefono: (valor) => /^\+?[\d\s\-\(\)]+$/.test(valor),
+    requerido: (valor) => valor != null && valor !== '',
+    longitudMinima: (valor, min) => valor.length >= min
+};
+
+function validarCampo(valor, reglas) {
+    const errores = [];
+
+    for (const [regla, parametro] of Object.entries(reglas)) {
+        const validador = Validadores[regla];
+        if (validador && !validador(valor, parametro)) {
+            errores.push(`Campo no cumple regla: ${regla}`);
+        }
+    }
+
+    return errores;
+}
+
+function validarUsuario(datos) {
+    return {
+        email: validarCampo(datos.email, { email: true, requerido: true }),
+        telefono: validarCampo(datos.telefono, { telefono: true, requerido: true }),
+        nombre: validarCampo(datos.nombre, { requerido: true, longitudMinima: 2 })
+    };
+}</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>📚 Documentación y Comentarios</h4>
+                            <pre><code class="language-javascript">// ❌ Mal: Sin documentación
+function calc(a, b, op) {
+    if (op === 'sum') return a + b;
+    if (op === 'mul') return a * b;
+}
+
+// ✅ Bien: Bien documentado
+/**
+ * Realiza operaciones aritméticas básicas
+ * @param {number} a - Primer operando
+ * @param {number} b - Segundo operando
+ * @param {string} operacion - Tipo de operación ('sumar', 'restar', 'multiplicar', 'dividir')
+ * @returns {number} Resultado de la operación
+ * @throws {Error} Si la operación no es válida o división por cero
+ */
+function calcular(a, b, operacion) {
+    // Validar entradas
+    if (typeof a !== 'number' || typeof b !== 'number') {
+        throw new Error('Ambos operandos deben ser números');
+    }
+
+    switch (operacion) {
+        case 'sumar':
+            return a + b;
+        case 'restar':
+            return a - b;
+        case 'multiplicar':
+            return a * b;
+        case 'dividir':
+            if (b === 0) {
+                throw new Error('No se puede dividir por cero');
+            }
+            return a / b;
+        default:
+            throw new Error(`Operación '${operacion}' no soportada`);
+    }
+}</code></pre>
+                        </div>
                     </div>
                 </article>
             </div>
