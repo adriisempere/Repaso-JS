@@ -18,13 +18,13 @@
             <li><a href="#introduccion" data-section="introduccion">🏠 Introducción</a></li>
             <li><a href="#que-es-poo" data-section="que-es-poo">🎯 ¿Qué es la POO?</a></li>
             <li><a href="#caracteristicas" data-section="caracteristicas">⚡ Características POO</a></li>
-            <li><a href="#poo-javascript" data-section="poo-javascript">🟨 POO en JavaScript</a></li>
-            <li><a href="#patrones-diseno" data-section="patrones-diseno">🏗️ Patrones de Diseño</a></li>
-            <li><a href="#programacion-asincrona" data-section="programacion-asincrona">🔄 Programación Asíncrona</a></li>
-            <li><a href="#manejo-errores" data-section="manejo-errores">🚨 Manejo de Errores</a></li>
-            <li><a href="#conceptos-avanzados" data-section="conceptos-avanzados">🧠 Conceptos Avanzados</a></li>
+            <li><a href="#javascript-objetos" data-section="javascript-objetos">🟨 Objetos en JavaScript</a></li>
+            <li><a href="#prototipos-herencia" data-section="prototipos-herencia">🔗 Prototipos y Herencia</a></li>
+            <li><a href="#acceso-propiedades" data-section="acceso-propiedades">🔑 Acceso a Propiedades</a></li>
+            <li><a href="#json" data-section="json">📦 JSON</a></li>
+            <li><a href="#objetos-globales" data-section="objetos-globales">🌍 Objetos Globales</a></li>
             <li><a href="#expresiones-regulares" data-section="expresiones-regulares">🔍 Expresiones Regulares</a></li>
-            <li><a href="#mejores-practicas" data-section="mejores-practicas">✨ Mejores Prácticas</a></li>
+            <li><a href="#metodos-string" data-section="metodos-string">📝 Métodos de String</a></li>
             <li><a href="#test" data-section="test">🧪 Test Interactivo</a></li>
         </ul>
     </nav>
@@ -313,17 +313,13 @@ miembros.forEach(miembro => miembro.cobrar()); // Cada uno ejecuta su versión</
             </div>
         </section>
 
-        <!-- Sección 5.1.3. POO en JavaScript -->
-        <section id="poo-javascript" class="content-section">
-            <h2>5.1.3. La POO en JavaScript</h2>
+<!-- Sección: Objetos en JavaScript -->
+        <section id="javascript-objetos" class="content-section">
+            <h2>🟨 Objetos en JavaScript</h2>
             
             <div class="content-block">
-                <p>Tal y como se concibe de manera formal la POO, es necesario que el modelo de programación esté basado en clases. Pero <mark>JavaScript no es un lenguaje basado en clases, sino basado en prototipos.</mark></p>
+                <p><mark>JavaScript no es un lenguaje basado en clases, sino basado en prototipos.</mark> Esto significa que los objetos se crean usando prototipos como plantilla, no como instancias de clases predefinidas.</p>
 
-                <p>Según la documentación de Mozilla: «JavaScript es un lenguaje basado en prototipos, toma el concepto de objeto prototípico, un objeto que se utiliza como una plantilla a partir de la cual se obtiene el conjunto inicial de propiedades de un nuevo objeto».</p>
-
-                <p>Toda aplicación JavaScript usa objetos y basa su lógica en las interacciones entre ellos. También es posible crear objetos sin utilizar clases. En su caso, utiliza prototipos que, igualmente, permiten heredar propiedades y métodos, y añadir otros específicos.</p>
-                
                 <h3>Creación de objetos en JavaScript:</h3>
                 
                 <div class="code-example">
@@ -337,6 +333,9 @@ const persona = {
     }
 };
 
+// Acceso a propiedades
+console.log(persona.nombre);      // "Ana"
+console.log(persona["nombre"]);   // "Ana"
 persona.saludar();</code></pre>
                 </div>
 
@@ -346,10 +345,11 @@ persona.saludar();</code></pre>
 function Persona(nombre, edad) {
     this.nombre = nombre;
     this.edad = edad;
-    this.saludar = function() {
-        console.log(`Hola, soy ${this.nombre}`);
-    };
 }
+
+Persona.prototype.saludar = function() {
+    console.log(`Hola, soy ${this.nombre}`);
+};
 
 const persona1 = new Persona("Carlos", 30);
 persona1.saludar();</code></pre>
@@ -374,38 +374,647 @@ persona2.saludar();</code></pre>
                 </div>
 
                 <div class="code-example">
-                    <h4>4. Prototipos:</h4>
-                    <pre><code class="language-javascript">// Herencia mediante prototipos
+                    <h4>4. Object.create():</h4>
+                    <pre><code class="language-javascript">// Crear objeto con prototipo específico
+const personaProto = {
+    saludar: function() {
+        console.log(`Hola, soy ${this.nombre}`);
+    }
+};
+
+const persona = Object.create(personaProto);
+persona.nombre = "María";
+persona.saludar(); // "Hola, soy María"</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Prototipos y Herencia -->
+        <section id="prototipos-herencia" class="content-section">
+            <h2>🔗 Prototipos y Herencia en JavaScript</h2>
+            
+            <div class="content-block">
+                <article class="feature">
+                    <h3>¿Qué es un prototipo?</h3>
+                    <p><mark>Un prototipo es un objeto que se utiliza como plantilla para crear nuevos objetos.</mark> Todos los objetos JavaScript tienen una propiedad especial llamada <code>__proto__</code> que los enlaza con su prototipo.</p>
+
+                    <div class="code-example">
+                        <h4>Cadena de prototipos:</h4>
+                        <pre><code class="language-javascript">// Cadena de prototipos
+const persona = { nombre: "Ana" };
+console.log(persona.__proto__ === Object.prototype); // true
+console.log(Object.prototype.__proto__); // null (final de la cadena)
+
+// Crear objeto con prototipo
 function Animal(nombre) {
     this.nombre = nombre;
 }
 
 Animal.prototype.hacerSonido = function() {
-    console.log("El animal hace un sonido");
+    console.log(`${this.nombre} hace un sonido`);
 };
 
-function Perro(nombre, raza) {
-    Animal.call(this, nombre); // Llamada al constructor padre
-    this.raza = raza;
+const perro = new Animal("Max");
+console.log(perro.__proto__ === Animal.prototype); // true
+console.log(perro.__proto__.__proto__ === Object.prototype); // true</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Herencia mediante prototipos</h3>
+                    <p><mark>Mediante Object.create() podemos establecer la herencia de propiedades y métodos entre objetos.</mark> Los métodos definidos en el prototipo se comparten entre todas las instancias.</p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de herencia prototípica:</h4>
+                        <pre><code class="language-javascript">// Función constructora padre
+function Vehiculo(marca, modelo) {
+    this.marca = marca;
+    this.modelo = modelo;
 }
 
-// Herencia del prototipo
-Perro.prototype = Object.create(Animal.prototype);
-Perro.prototype.constructor = Perro;
-
-Perro.prototype.ladrar = function() {
-    console.log("¡Guau guau!");
+Vehiculo.prototype.arrancar = function() {
+    console.log(`${this.marca} ${this.modelo} arrancando...`);
 };
 
-const perro = new Perro("Max", "Labrador");
-perro.hacerSonido(); // Método heredado
-perro.ladrar(); // Método propio</code></pre>
+// Función constructora hijo
+function Coche(marca, modelo, puertas) {
+    Vehiculo.call(this, marca, modelo); // Llamar constructor padre
+    this.puertas = puertas;
+}
+
+// Heredar prototipo
+Coche.prototype = Object.create(Vehiculo.prototype);
+Coche.prototype.constructor = Coche;
+
+// Método específico del hijo
+Coche.prototype.abrirMaletero = function() {
+    console.log("Maletero abierto");
+};
+
+const miCoche = new Coche("Toyota", "Corolla", 4);
+miCoche.arrancar();         // Método heredado
+miCoche.abrirMaletero();    // Método propio
+
+console.log(miCoche instanceof Coche);    // true
+console.log(miCoche instanceof Vehiculo); // true</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Modificación de prototipos en tiempo de ejecución</h3>
+                    <p><mark>Cuando modificas un prototipo en tiempo de ejecución, todos los objetos enlazados al prototipo se actualizan automáticamente.</mark></p>
+
+                    <div class="code-example">
+                        <pre><code class="language-javascript">// Crear objetos
+const obj1 = Object.create(Object.prototype);
+const obj2 = Object.create(Object.prototype);
+
+// Agregar método al prototipo
+Object.prototype.saludar = function() {
+    console.log("¡Hola!");
+};
+
+// Ambos objetos ahora tienen el método
+obj1.saludar(); // ¡Hola!
+obj2.saludar(); // ¡Hola!</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección: Acceso a Propiedades -->
+        <section id="acceso-propiedades" class="content-section">
+            <h2>🔑 Acceso a Propiedades y Operadores</h2>
+            
+            <div class="content-block">
+                <article class="feature">
+                    <h3>Notación de punto vs corchetes</h3>
+                    <p><mark>Las propiedades de un objeto se pueden acceder de dos formas: notación de punto o notación de corchetes.</mark></p>
+
+                    <div class="code-example">
+                        <h4>Ejemplo de acceso a propiedades:</h4>
+                        <pre><code class="language-javascript">const objeto = {
+    nombre: "Producto",
+    "precio-especial": 99.99
+};
+
+// Notación de punto
+console.log(objeto.nombre); // "Producto"
+
+// Notación de corchetes
+console.log(objeto["nombre"]); // "Producto"
+console.log(objeto["precio-especial"]); // 99.99
+
+// El acceso de corchetes es necesario cuando:
+// 1. Hay caracteres especiales
+// 2. El nombre viene de una variable
+const propiedad = "nombre";
+console.log(objeto[propiedad]); // "Producto"</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>El operador <code>instanceof</code></h3>
+                    <p><mark>El operador instanceof verifica si un objeto es instancia de un prototipo o clase.</mark></p>
+
+                    <div class="code-example">
+                        <pre><code class="language-javascript">function Persona(nombre) {
+    this.nombre = nombre;
+}
+
+const ana = new Persona("Ana");
+
+console.log(ana instanceof Persona); // true
+console.log(ana instanceof Object);  // true
+console.log("texto" instanceof Persona); // false
+console.log([] instanceof Array); // true
+console.log({} instanceof Object); // true</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>El operador <code>delete</code></h3>
+                    <p><mark>El operador delete elimina una propiedad de un objeto.</mark></p>
+
+                    <div class="code-example">
+                        <pre><code class="language-javascript">const persona = {
+    nombre: "Carlos",
+    edad: 30,
+    ciudad: "Madrid"
+};
+
+console.log(persona.edad); // 30
+
+delete persona.edad;
+
+console.log(persona.edad); // undefined
+console.log("edad" in persona); // false</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Bucle <code>for...in</code></h3>
+                    <p><mark>El bucle for...in recorre las propiedades de un objeto, incluyendo las heredadas.</mark></p>
+
+                    <div class="code-example">
+                        <pre><code class="language-javascript">const persona = {
+    nombre: "María",
+    edad: 28,
+    ciudad: "Barcelona"
+};
+
+// Recorrer propiedades
+for (let propiedad in persona) {
+    console.log(`${propiedad}: ${persona[propiedad]}`);
+}
+
+// Usar Object.keys() para solo propiedades propias
+Object.keys(persona).forEach(propiedad => {
+    console.log(`${propiedad}: ${persona[propiedad]}`);
+});</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>El operador <code>this</code></h3>
+                    <p><mark>La palabra clave this se refiere al objeto actual.</mark> Es especialmente importante en métodos para acceder a las propiedades del objeto.</p>
+
+                    <div class="code-example">
+                        <h4>Por qué usar this en lugar del nombre del objeto:</h4>
+                        <pre><code class="language-javascript">// ❌ Problemático: depende del nombre de la variable
+function obtenerInfo() {
+    return persona.nombre + " tiene " + persona.edad + " años";
+}
+
+// ✅ Mejor: usar this (flexible)
+function obtenerInfo() {
+    return this.nombre + " tiene " + this.edad + " años";
+}
+
+const persona = {
+    nombre: "Ana",
+    edad: 25,
+    obtenerInfo: obtenerInfo
+};
+
+const usuario = {
+    nombre: "Carlos",
+    edad: 30,
+    obtenerInfo: obtenerInfo
+};
+
+console.log(persona.obtenerInfo()); // "Ana tiene 25 años"
+console.log(usuario.obtenerInfo()); // "Carlos tiene 30 años"
+
+// this evita errores si reasignas la variable
+let obj = persona;
+console.log(obj.obtenerInfo()); // "Ana tiene 25 años"</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección: JSON -->
+        <section id="json" class="content-section">
+            <h2>📦 JSON (JavaScript Object Notation)</h2>
+            
+            <div class="content-block">
+                <p><mark>JSON es un formato de texto para almacenar e intercambiar datos.</mark> Aunque el nombre lo sugiera, JSON es solo un formato de texto, no es un objeto JavaScript.</p>
+
+                <article class="feature">
+                    <h3>Diferencia: Objetos JavaScript vs JSON</h3>
+                    <p><mark>Una limitación importante de JSON es que no permite métodos (funciones).</mark> Solo permite datos simples: strings, números, booleanos, arrays y objetos anidados.</p>
+
+                    <div class="code-example">
+                        <h4>Objeto JavaScript:</h4>
+                        <pre><code class="language-javascript">// Objeto JavaScript (con métodos)
+const persona = {
+    nombre: "Ana",
+    edad: 25,
+    saludar: function() {
+        console.log("Hola");
+    }
+};</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>JSON (sin métodos):</h4>
+                        <pre><code class="language-javascript">// JSON (solo datos)
+{
+    "nombre": "Ana",
+    "edad": 25
+}</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Métodos principales</h3>
+
+                    <div class="code-example">
+                        <h4>JSON.stringify() - Convertir a JSON:</h4>
+                        <pre><code class="language-javascript">const persona = {
+    nombre: "Carlos",
+    edad: 30,
+    ciudad: "Madrid"
+};
+
+// Convertir a JSON
+const jsonString = JSON.stringify(persona);
+console.log(jsonString); 
+// {"nombre":"Carlos","edad":30,"ciudad":"Madrid"}
+
+// Con formateo (2 espacios)
+const jsonFormateado = JSON.stringify(persona, null, 2);
+console.log(jsonFormateado);
+/* 
+{
+  "nombre": "Carlos",
+  "edad": 30,
+  "ciudad": "Madrid"
+}
+*/</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>JSON.parse() - Convertir desde JSON:</h4>
+                        <pre><code class="language-javascript">const jsonString = '{"nombre":"María","edad":28}';
+
+// Convertir JSON a objeto JavaScript
+const persona = JSON.parse(jsonString);
+console.log(persona.nombre); // "María"
+console.log(persona.edad);   // 28
+
+// Usar try/catch para errores
+try {
+    const invalido = JSON.parse("{nombre: Maria}"); // JSON inválido
+} catch (error) {
+    console.log("Error al parsear JSON:", error.message);
+}</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección: Objetos Globales -->
+        <section id="objetos-globales" class="content-section">
+            <h2>🌍 Objetos Globales Predefinidos</h2>
+            
+            <div class="content-block">
+                <article class="feature">
+                    <h3>Object</h3>
+                    <p><mark>Object es la base de todos los objetos en JavaScript.</mark> Proporciona métodos para trabajar con objetos.</p>
+
+                    <div class="code-example">
+                        <h4>Métodos útiles de Object:</h4>
+                        <pre><code class="language-javascript">const persona = { nombre: "Ana", edad: 25 };
+
+// Object.keys() - obtener propiedades propias
+console.log(Object.keys(persona)); // ["nombre", "edad"]
+
+// Object.values() - obtener valores
+console.log(Object.values(persona)); // ["Ana", 25]
+
+// Object.entries() - obtener pares clave-valor
+console.log(Object.entries(persona)); // [["nombre", "Ana"], ["edad", 25]]
+
+// Object.assign() - copiar propiedades
+const copia = Object.assign({}, persona);
+console.log(copia); // { nombre: "Ana", edad: 25 }
+
+// Object.getOwnPropertyNames() - propiedades propias
+console.log(Object.getOwnPropertyNames(persona)); // ["nombre", "edad"]</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>String</h3>
+                    <p><mark>String es un objeto predefinido que representa cadenas de texto.</mark> Se puede crear como primitiva o con `new String()`.</p>
+
+                    <div class="code-example">
+                        <h4>Crear strings:</h4>
+                        <pre><code class="language-javascript">// Como primitiva (recomendado)
+const texto1 = "Hola";
+
+// Con constructor
+const texto2 = new String("Hola");
+
+// charAt() - obtener carácter en posición
+const palabra = "Hola";
+console.log(palabra.charAt(0)); // "H"
+console.log(palabra[0]);        // "H"
+
+// toUpperCase() y toLowerCase()
+console.log(palabra.toUpperCase()); // "HOLA"
+console.log(palabra.toLowerCase()); // "hola"
+
+// split() - dividir en array
+const frase = "Hola mundo JavaScript";
+console.log(frase.split(" ")); // ["Hola", "mundo", "JavaScript"]</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Date</h3>
+                    <p><mark>Date representa un momento específico en tiempo, almacenado como milisegundos desde el 1 de enero de 1970 UTC.</mark></p>
+
+                    <div class="code-example">
+                        <h4>Trabajar con fechas:</h4>
+                        <pre><code class="language-javascript">// Crear fecha actual
+const ahora = new Date();
+
+// Métodos principales
+console.log(ahora.getFullYear());  // Año con 4 dígitos
+console.log(ahora.getMonth());     // 0-11 (enero=0)
+console.log(ahora.getDate());      // Día del mes
+console.log(ahora.getDay());       // Día de semana (0-6)
+
+// Date.now() - milisegundos actuales
+const timestamp = Date.now();
+console.log(timestamp); // 1705948034567</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Math</h3>
+                    <p><mark>Math es un objeto que contiene constantes y funciones matemáticas.</mark> Incluye π, redondeo, raíces, etc.</p>
+
+                    <div class="code-example">
+                        <h4>Métodos de Math:</h4>
+                        <pre><code class="language-javascript">// Constantes
+console.log(Math.PI);     // 3.14159...
+console.log(Math.E);      // 2.71828...
+
+// Redondeo
+console.log(Math.round(4.7));   // 5
+console.log(Math.floor(4.7));   // 4 (inferior)
+console.log(Math.ceil(4.2));    // 5 (superior)
+
+// Valor aleatorio
+console.log(Math.random()); // 0.0 a 0.999...
+
+// Generador aleatorio entre 1 y 10
+const aleatorio = Math.floor(Math.random() * 10) + 1;
+console.log(aleatorio);</code></pre>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Boolean</h3>
+                    <p><mark>Boolean representa un valor verdadero o falso.</mark> Se puede crear como primitiva o con `new Boolean()`.</p>
+
+                    <div class="code-example">
+                        <h4>Crear booleans:</h4>
+                        <pre><code class="language-javascript">// Como primitiva
+const verdad = true;
+const falsedad = false;
+
+// Con constructor
+const obj = new Boolean("");
+console.log(obj); // [Boolean: false]
+
+// Truthy vs Falsy
+console.log(Boolean(0));      // false
+console.log(Boolean(""));     // false
+console.log(Boolean(null));   // false
+console.log(Boolean(undefined)); // false
+console.log(Boolean([]));     // true (array vacío es truthy)
+console.log(Boolean({}));     // true (objeto vacío es truthy)</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección: Métodos de String -->
+        <section id="metodos-string" class="content-section">
+            <h2>📝 Métodos de String y Validación</h2>
+            
+            <div class="content-block">
+                <article class="feature">
+                    <h3>Métodos de String más utilizados</h3>
+
+                    <div class="code-example">
+                        <h4>charAt() y acceso directo:</h4>
+                        <pre><code class="language-javascript">const palabra = "JavaScript";
+
+// charAt() devuelve carácter en posición
+console.log(palabra.charAt(0)); // "J"
+console.log(palabra.charAt(4)); // "S"
+
+// Acceso directo con índice
+console.log(palabra[0]); // "J"
+console.log(palabra[4]); // "S"</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>split() - dividir en array:</h4>
+                        <pre><code class="language-javascript">const frase = "Hola mundo JavaScript";
+
+// Dividir por espacios
+console.log(frase.split(" ")); // ["Hola", "mundo", "JavaScript"]
+
+// Dividir por caracteres
+console.log("ABC".split("")); // ["A", "B", "C"]
+
+// Dividir con límite
+console.log(frase.split(" ", 2)); // ["Hola", "mundo"]</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>String.fromCharCode() - crear string desde códigos:</h4>
+                        <pre><code class="language-javascript">// Convertir códigos Unicode a caracteres
+console.log(String.fromCharCode(65, 66, 67)); // "ABC"
+console.log(String.fromCharCode(72, 111, 108, 108, 111)); // "Hola"
+
+// Útil para validar caracteres
+const codigo = "H".charCodeAt(0); // 72
+console.log(String.fromCharCode(codigo)); // "H"</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección Expresiones Regulares -->
+        <section id="expresiones-regulares" class="content-section">
+            <h2>🔍 Expresiones Regulares en JavaScript</h2>
+
+            <div class="content-block">
+                <p>Las <span class="concepto">expresiones regulares</span> son <span class="tecnico">patrones</span> utilizados para hacer coincidir <span class="tecnico">combinaciones de caracteres</span> en cadenas.</p>
+
+                <h3>Creación de expresiones regulares:</h3>
+                <div class="code-example">
+                    <pre><code class="language-javascript">// Método 1: Literal
+let regex1 = /patron/;
+
+// Método 2: Constructor
+let regex2 = new RegExp('patron');
+
+// Con flags
+let regex3 = /patron/gi; // g: global, i: case-insensitive</code></pre>
                 </div>
+
+                <article class="feature">
+                    <h3>Modificadores importantes:</h3>
+                    
+                    <div class="modifier-list">
+                        <div class="modifier-item">
+                            <h4>Modificador <code>^</code> (inicio)</h4>
+                            <p>Fuerza que la cadena empiece por el carácter</p>
+                            <pre><code class="language-javascript">let er = /^a/;
+console.log(er.test("pizza"));   // false
+console.log(er.test("armario")); // true</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>$</code> (fin)</h4>
+                            <p>Fuerza que la cadena termine por el carácter</p>
+                            <pre><code class="language-javascript">let er = /pon$/;
+console.log(er.test("ponderado")); // false
+console.log(er.test("tapon"));     // true</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>.</code> (cualquier carácter)</h4>
+                            <p>Representa un carácter cualquiera</p>
+                            <pre><code class="language-javascript">let er = /ar.on/;
+console.log(er.test("arcon"));  // true
+console.log(er.test("arpon"));  // true</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>[]</code> (opciones)</h4>
+                            <p>Caracteres opcionales entre corchetes</p>
+                            <pre><code class="language-javascript">let er = /[aeiou]/;
+console.log(er.test("col"));    // true
+console.log(er.test("SOS"));    // false</code></pre>
+                        </div>
+
+                        <div class="modifier-item">
+                            <h4>Modificador <code>i</code> (insensible)</h4>
+                            <p>Ignora mayúsculas y minúsculas</p>
+                            <pre><code class="language-javascript">let er2 = /a/i;
+console.log(er2.test("pizza")); // true
+console.log(er2.test("TACO"));  // true</code></pre>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <h3>Cardinalidad (repeticiones):</h3>
+                    <table class="regex-table">
+                        <thead>
+                            <tr>
+                                <th>Símbolo</th>
+                                <th>Significado</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>*</code></td>
+                                <td>Cero o más veces</td>
+                                <td><code>/ho*/</code> coincide con "h", "ho", "hoo"</td>
+                            </tr>
+                            <tr>
+                                <td><code>+</code></td>
+                                <td>Una o más veces</td>
+                                <td><code>/ho+/</code> coincide con "ho", "hoo"</td>
+                            </tr>
+                            <tr>
+                                <td><code>?</code></td>
+                                <td>Cero o una vez</td>
+                                <td><code>/colou?r/</code> coincide con "color" y "colour"</td>
+                            </tr>
+                            <tr>
+                                <td><code>\d</code></td>
+                                <td>Cualquier dígito</td>
+                                <td><code>/\d{3}/</code> coincide con "123"</td>
+                            </tr>
+                            <tr>
+                                <td><code>\w</code></td>
+                                <td>Carácter alfanumérico</td>
+                                <td><code>/\w+/</code> coincide con palabras</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+
+                <article class="feature">
+                    <h3>Métodos de expresión regular:</h3>
+                    
+                    <div class="code-example">
+                        <h4>test() - devuelve true/false:</h4>
+                        <pre><code class="language-javascript">let er = /sendero/;
+console.log(er.test("El sendero es largo")); // true
+console.log(er.test("camino"));              // false</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>exec() - devuelve información detallada:</h4>
+                        <pre><code class="language-javascript">let exreg = /sendero\s(arenoso)/;
+let res = exreg.exec('El sendero arenoso');
+
+console.log(res[0]);  // Texto encontrado: "sendero arenoso"
+console.log(res[1]);  // Grupo capturado: "arenoso"
+console.log(res.index); // Posición: 3</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Validar teléfono móvil español (6-8 + 8 dígitos):</h4>
+                        <pre><code class="language-javascript">// Patrón: empieza con 6, 7 u 8, seguido de 8 dígitos
+let er = /(6|7|8)([0-9]{8})/;
+
+console.log(er.test("615833678")); // true
+console.log(er.test("715833678")); // true
+console.log(er.test("815833678")); // true
+console.log(er.test("915833678")); // false
+console.log(er.test("61583678"));  // false (solo 8 dígitos)</code></pre>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- Sección Patrones de Diseño -->
-        <section id="patrones-diseno" class="content-section">
+        <section id="patrones-diseno" class="content-section" style="display: none;">
             <h2>🏗️ Patrones de Diseño en JavaScript</h2>
 
             <div class="content-block">
@@ -652,7 +1261,7 @@ console.log(config2.obtenerConfiguracion()); // Refleja el cambio en config1</co
         </section>
 
         <!-- Sección Programación Asíncrona -->
-        <section id="programacion-asincrona" class="content-section">
+        <section id="programacion-asincrona" class="content-section" style="display: none;">
             <h2>🔄 Programación Asíncrona en JavaScript</h2>
 
             <div class="content-block">
@@ -961,7 +1570,7 @@ demoProcesamiento();</code></pre>
         </section>
 
         <!-- Sección Manejo de Errores -->
-        <section id="manejo-errores" class="content-section">
+        <section id="manejo-errores" class="content-section" style="display: none;">
             <h2>🚨 Manejo de Errores en JavaScript</h2>
 
             <div class="content-block">
@@ -1329,7 +1938,7 @@ demoManejoErrores();</code></pre>
         </section>
 
         <!-- Sección Conceptos Avanzados -->
-        <section id="conceptos-avanzados" class="content-section">
+        <section id="conceptos-avanzados" class="content-section" style="display: none;">
             <h2>🧠 Conceptos Avanzados de JavaScript</h2>
 
             <div class="content-block">
@@ -1735,12 +2344,11 @@ for (let prop in perro) {
             </div>
         </section>
 
-        <!-- Sección Expresiones Regulares -->
-        <section id="expresiones-regulares" class="content-section">
-            <h2>🔍 Expresiones Regulares en JavaScript</h2>
+        <!-- Sección Expresiones Regulares (VIEJA - OCULTA) -->
+        <section id="expresiones-regulares-old" class="content-section" style="display: none;">
+            <h2>🔍 Expresiones Regulares en JavaScript (Antigua)</h2>
 
             <div class="content-block">
-                <p>Las <span class="concepto">expresiones regulares</span> son <span class="tecnico">patrones</span> utilizados para hacer coincidir <span class="tecnico">combinaciones de caracteres</span> en cadenas. En <span class="tecnico">JavaScript</span>, las expresiones regulares también son <span class="concepto">objetos</span>.</p>
 
                 <h3>Creación de expresiones regulares:</h3>
                 <div class="code-example">
@@ -1924,7 +2532,7 @@ console.log(er.test("61583678"));  // false (solo 8 dígitos)</code></pre>
         </section>
 
         <!-- Sección Mejores Prácticas -->
-        <section id="mejores-practicas" class="content-section">
+        <section id="mejores-practicas" class="content-section" style="display: none;">
             <h2>✨ Mejores Prácticas en JavaScript</h2>
 
             <div class="content-block">
@@ -2400,7 +3008,7 @@ function calcular(a, b, operacion) {
                     <button id="start-test" class="btn btn-primary">Iniciar Test</button>
                     <button id="reset-test" class="btn btn-secondary" style="display: none;">Reiniciar</button>
                     <div class="test-progress">
-                        <span id="question-counter">Pregunta 0 de 50</span>
+                        <span id="question-counter">Pregunta 0 de 56</span>
                         <div class="progress-bar">
                             <div id="progress-fill" class="progress-fill"></div>
                         </div>
@@ -2419,7 +3027,7 @@ function calcular(a, b, operacion) {
                 <div id="test-results" class="test-results" style="display: none;">
                     <h3>Resultados del Test</h3>
                     <div class="score-display">
-                        <p>Puntuación: <span id="final-score">0</span> / 50</p>
+                        <p>Puntuación: <span id="final-score">0</span> / 56</p>
                         <p>Porcentaje: <span id="percentage">0</span>%</p>
                     </div>
                     <button id="review-answers" class="btn btn-primary">Revisar Respuestas</button>
