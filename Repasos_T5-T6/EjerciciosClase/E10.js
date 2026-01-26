@@ -12,12 +12,12 @@ do {
     opt = prompt("Elige una opción (1-4): ");
 
     if(opt === null){
-        console.log("Operación cancelada. Volviendo al menú");
+        alert("Operación cancelada. Volviendo al menú");
         continue;
     }
 
     if(!["1", "2", "3", "4"].includes(opt)){
-        console.log("Operación no reconocida.");
+        alert("Operación no reconocida.");
         continue;
     }
 
@@ -90,7 +90,7 @@ function añadirEmpleado(empleado) {
         alert("DNI ya registrado");
     } else {
         empleados.set(empleado.getDni(), empleado);
-        console.log(`El empleado ${empleado.getNombre()} ha sido añadido.`);
+        alert(`El empleado ${empleado.getNombre()} ha sido añadido.`);
     }
 }
 
@@ -100,18 +100,18 @@ function buscarDni(dni) {
         return null;
     }
     const emp = empleados.get(dni);
-    console.log(emp.toString()); // Usamos nuestro toString()
+    alert(emp.toString()); // Usamos nuestro toString()
     return emp;
 }
 
 function listarPorAntiguedad(minAños) {
-    console.log(`-- Desarrolladores con más de ${minAños} años --`);
+    alert(`-- Desarrolladores con más de ${minAños} años --`);
     const lista = Array.from(empleados.values()).filter(emp => {
         return emp instanceof Desarrollador && emp.getAntiguedad() >= minAños;
     });
 
     if (lista.length === 0) {
-        console.log("No se han encontrado registros.");
+        alert("No se han encontrado registros.");
     } else {
         lista.forEach(dev => console.log(dev.toString()));
     }
